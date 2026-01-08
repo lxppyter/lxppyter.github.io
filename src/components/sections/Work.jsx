@@ -1,14 +1,21 @@
 import React, { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 
+import apiDevImg from '../../assets/projects/api-dev.png';
+import uniemImg from '../../assets/projects/uniem.png';
+import kisaguImg from '../../assets/projects/kisagu.png';
+import bunelaImg from '../../assets/projects/bunela.png';
+import algoOpsImg from '../../assets/projects/algo-ops.png';
+import ottricImg from '../../assets/projects/ottric.png';
+
 const projects = [
     {
         id: 1,
         title: "Uniem API",
         category: "API Development",
         stack: "JS • NodeJS • ExpressJS • MongoDB • JWT",
-        image: "/src/assets/projects/api-dev.png",
-        codeLink: "https://github.com/lxppyter/University-Students-Management-System-API",
+        image: apiDevImg,
+        codeLink: "https://github.com/lxppyter/uniem-api-development",
         previewLink: "https://uniem.co/"
     },
     {
@@ -16,7 +23,7 @@ const projects = [
         title: "Uniem SaaS",
         category: "Full-Stack SaaS Development",
         stack: "TS • NestJS • NextJS • PostgreSQL",
-        image: "/src/assets/projects/uniem.png",
+        image: uniemImg,
         codeLink: "https://github.com/lxppyter#-private-projects-showcase",
         previewLink: "https://github.com/lxppyter#-uniem-saas---the-comprehensive-social-learning-platform"
     },
@@ -25,7 +32,7 @@ const projects = [
         title: "Kisagu",
         category: "AI Security Platform",
         stack: "NextJS • TailwindCSS • GSAP • TS",
-        image: "/src/assets/projects/kisagu.png",
+        image: kisaguImg,
         codeLink: "https://github.com/lxppyter/kisagu",
         previewLink: "https://kisagu.netlify.app"
     },
@@ -34,7 +41,7 @@ const projects = [
         title: "Bunela",
         category: "Word Learning App",
         stack: "NextJS • Framer • Zod • Express • MongoDB • TS",
-        image: "/src/assets/projects/bunela.png",
+        image: bunelaImg,
         codeLink: "https://github.com/lxppyter/bunela",
         previewLink: null
     },
@@ -43,7 +50,7 @@ const projects = [
         title: "AlgoOps",
         category: "DSA & Database",
         stack: "TS • Framer • Shiki • NextJS",
-        image: "/src/assets/projects/algo-ops.png",
+        image: algoOpsImg,
         codeLink: "https://github.com/lxppyter/algo-ops",
         previewLink: "https://algo-ops.netlify.app"
     },
@@ -52,7 +59,7 @@ const projects = [
         title: "Ottric.",
         category: "Security for Everyone",
         stack: "NextJS • Express • PostgreSQL • TS",
-        image: "/src/assets/projects/ottric.png",
+        image: ottricImg,
         codeLink: "https://github.com/lxppyter#-private-projects-showcase",
         previewLink: "https://github.com/lxppyter#%EF%B8%8F-ottric---software-supply-chain-security-platform"
     }
