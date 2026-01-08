@@ -118,7 +118,7 @@ const FloatingNotice = () => {
                 >
                     {displayText}
                 </p>
-                <div ref={expandedTextRef} className="h-0 opacity-0 overflow-hidden text-red-400 font-serif italic text-xs leading-relaxed">
+                <div ref={expandedTextRef} className="h-0 opacity-0 overflow-hidden text-red-400 font-serif italic text-xs leading-relaxed whitespace-normal">
                     My work is reserved for clients who understand the value of clear scope, decisive execution, and independent delivery.
                 </div>
             </div>
