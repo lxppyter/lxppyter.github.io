@@ -66,12 +66,12 @@ const Hero = () => {
             <div className="relative z-10 flex flex-col items-center justify-center">
                 <div ref={text1Ref} className="overflow-hidden whitespace-nowrap">
                     <h1 className="text-[15vw] leading-[0.8] font-serif font-bold tracking-tighter mix-blend-difference text-white">
-                        {splitText("CREATIVE")}
+                        {splitText("PRODUCT")}
                     </h1>
                 </div>
                 <div ref={text2Ref} className="overflow-hidden whitespace-nowrap">
                     <h1 className="text-[15vw] leading-[0.8] font-serif font-bold tracking-tighter opacity-80 text-transparent stroke-white stroke-2" style={{ WebkitTextStroke: "2px white" }}>
-                        {splitText("DEVELOPER")}
+                        {splitText("ARCHITECT")}
                     </h1>
                 </div>
                 
@@ -81,7 +81,7 @@ const Hero = () => {
             </div>
 
             <div className="absolute bottom-12 left-6 md:left-12 flex justify-between w-[calc(100%-3rem)] md:w-[calc(100%-6rem)] mix-blend-difference text-white">
-                <span className="font-sans text-sm uppercase tracking-widest">Based in Universe</span>
+                <span className="font-sans text-sm uppercase tracking-widest">Based in UNIV3RSE</span>
                 <span className="font-sans text-sm uppercase tracking-widest animate-bounce">Scroll</span>
             </div>
         </section>

@@ -1,7 +1,6 @@
-import React, { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
 
-import apiDevImg from "../../assets/projects/api-dev.png";
 import uniemImg from "../../assets/projects/uniem.png";
 import kivvatImg from "../../assets/projects/kivvat.png";
 import dispersyImg from "../../assets/projects/dispersy.png";
@@ -9,24 +8,23 @@ import algoOpsImg from "../../assets/projects/algo-ops.png";
 import ottricImg from "../../assets/projects/ottric.png";
 
 const projects = [
-  {
+    {
     id: 1,
-    title: "Uniem API",
-    category: "API Development",
-    stack: "JS • NodeJS • ExpressJS • MongoDB • JWT",
-    image: apiDevImg,
-    codeLink: "https://github.com/lxppyter/uniem-api-development",
-    previewLink: "https://uniem.co/",
-  },
-  {
-    id: 2,
     title: "Uniem SaaS",
     category: "Full-Stack SaaS Development",
     stack: "TS • NestJS • NextJS • PostgreSQL",
     image: uniemImg,
     codeLink: "https://github.com/lxppyter#-private-projects-showcase",
-    previewLink:
-      "https://github.com/lxppyter#-uniem-saas---the-comprehensive-social-learning-platform",
+    previewLink: "https://uniem.co",
+  },
+  {
+    id: 2,
+    title: "Ottric.",
+    category: "Security for Everyone",
+    stack: "NextJS • Express • PostgreSQL • TS",
+    image: ottricImg,
+    codeLink: "https://github.com/lxppyter/Ottric",
+    previewLink: null,
   },
   {
     id: 3,
@@ -39,15 +37,6 @@ const projects = [
   },
   {
     id: 4,
-    title: "Dispersy",
-    category: "Single Point of Failure",
-    stack: "NextJS • TailwindCSS • Web Crypto API • PostgreSQL • TS",
-    image: dispersyImg,
-    codeLink: "https://github.com/lxppyter/dispersy",
-    previewLink: null,
-  },
-  {
-    id: 5,
     title: "AlgoOps",
     category: "DSA & Database",
     stack: "TS • Framer • Shiki • NextJS",
@@ -56,14 +45,13 @@ const projects = [
     previewLink: "https://algo-ops.netlify.app",
   },
   {
-    id: 6,
-    title: "Ottric.",
-    category: "Security for Everyone",
-    stack: "NextJS • Express • PostgreSQL • TS",
-    image: ottricImg,
-    codeLink: "https://github.com/lxppyter#-private-projects-showcase",
-    previewLink:
-      "https://github.com/lxppyter#%EF%B8%8F-ottric---software-supply-chain-security-platform",
+    id: 5,
+    title: "Dispersy",
+    category: "Single Point of Failure",
+    stack: "NextJS • TailwindCSS • Web Crypto API • PostgreSQL • TS",
+    image: dispersyImg,
+    codeLink: "https://github.com/lxppyter/dispersy",
+    previewLink: null,
   },
 ];
 
