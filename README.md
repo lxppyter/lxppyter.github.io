@@ -1,16 +1,60 @@
-# React + Vite
+# lxppyter Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Bu proje, React ve Vite kullanılarak hazırlanmış kişisel portföy web sitesidir. Modern animasyonlar, yumuşak kaydırma ve sade bir tek sayfa tasarımıyla sunulur.
 
-Currently, two official plugins are available:
+## Öne çıkanlar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19 ve Vite 7 ile hızlı geliştirme deneyimi
+- Tailwind CSS 4 tabanlı stil düzeni
+- GSAP ile akıcı animasyonlar
+- Lenis ile yumuşak kaydırma efekti
+- Lucide icon seti ile sade simgeler
+- Özel imleç, yükleyici (preloader) ve kayan bildirim bileşenleri
 
-## React Compiler
+## Proje yapısı
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+`src/` dizininde ana bileşenler ve sayfa bölümleri bulunur:
 
-## Expanding the ESLint configuration
+- `src/App.jsx` - ana uygulama yapısı
+- `src/components/layout/Layout.jsx` - ortak sayfa düzeni
+- `src/components/sections/` - Hero, About, Work, Contact, Footer gibi bölümler
+- `src/components/ui/` - FloatingNotice, CustomCursor, Preloader gibi UI bileşenleri
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Kullanılan teknolojiler
+
+- React
+- Vite
+- Tailwind CSS
+- GSAP
+- Lenis
+- Lucide React
+- ESLint
+
+## Başlarken
+
+Projeyi yerel olarak çalıştırmak için:
+
+```bash
+npm install
+npm run dev
+```
+
+Üretim için hazırlanmış yapıyı oluşturmak için:
+
+```bash
+npm run build
+```
+
+Önizlemek için:
+
+```bash
+npm run preview
+```
+
+## Yardımcı komutlar
+
+- `npm run lint` — proje genelinde ESLint kontrolü
+
+## Katkıda bulunmak
+
+Bu proje kişisel bir portföy olduğu için yeni özellik önerileri veya düzenleme istekleri için önce proje sahibine danışmak en doğrusu olacaktır.
