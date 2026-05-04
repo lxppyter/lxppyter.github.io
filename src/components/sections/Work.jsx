@@ -15,7 +15,7 @@ const projects = [
     stack: "TS • NestJS • NextJS • PostgreSQL",
     image: uniemImg,
     codeLink: "https://github.com/lxppyter#-private-projects-showcase",
-    previewLink: "https://uniem.co",
+    previewLink: null,
   },
   {
     id: 2,
