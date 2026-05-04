@@ -27,12 +27,6 @@ const Contact = () => {
                     Have a project in mind? <br/> Let's build something.
                 </h2>
                 <div className="flex flex-col md:flex-row gap-8 md:gap-16 justify-center items-center">
-                    <a href="https://www.upwork.com/freelancers/~01cb8d5ad5d6dc9571" target="_blank" rel="noopener noreferrer" className="text-2xl md:text-3xl font-mono uppercase tracking-widest hover:text-accent transition-colors">
-                        [ Upwork ]
-                    </a>
-                    <a href="https://x.com/lxppyter" target="_blank" rel="noopener noreferrer" className="text-2xl md:text-3xl font-mono uppercase tracking-widest hover:text-accent transition-colors">
-                        [ X ]
-                    </a>
                     <a href="https://www.linkedin.com/in/lxppyter" target="_blank" rel="noopener noreferrer" className="text-2xl md:text-3xl font-mono uppercase tracking-widest hover:text-accent transition-colors">
                         [ LinkedIn ]
                     </a>
