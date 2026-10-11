@@ -8,7 +8,7 @@ import algoOpsImg from "../../assets/projects/algo-ops.png";
 import ottricImg from "../../assets/projects/ottric.png";
 
 const projects = [
-    {
+  {
     id: 1,
     title: "Uniem SaaS",
     category: "Full-Stack SaaS Development",
@@ -43,15 +43,6 @@ const projects = [
     image: algoOpsImg,
     codeLink: "https://github.com/lxppyter/algo-ops",
     previewLink: "https://algo-ops.netlify.app",
-  },
-  {
-    id: 5,
-    title: "Dispersy",
-    category: "Single Point of Failure",
-    stack: "NextJS • TailwindCSS • Web Crypto API • PostgreSQL • TS",
-    image: dispersyImg,
-    codeLink: "https://github.com/lxppyter/dispersy",
-    previewLink: null,
   },
 ];
 
@@ -129,7 +120,8 @@ const Work = () => {
 
         <div className="px-6 md:px-12 mb-8 flex justify-end">
           <p className="font-serif italic text-white/50 text-right text-lg md:text-xl">
-            I forge systems that do not just function—they obey.
+            Systems built not merely to function—they obey absolute
+            architectural mechanics.
           </p>
         </div>
 
