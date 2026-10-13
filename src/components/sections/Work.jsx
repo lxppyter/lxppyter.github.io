@@ -3,8 +3,7 @@ import gsap from "gsap";
 
 import uniemImg from "../../assets/projects/uniem.png";
 import kivvatImg from "../../assets/projects/kivvat.png";
-import dispersyImg from "../../assets/projects/dispersy.png";
-import algoOpsImg from "../../assets/projects/algo-ops.png";
+import argusImg from "../../assets/projects/argus-panoptes.png";
 import ottricImg from "../../assets/projects/ottric.png";
 
 const projects = [
@@ -37,12 +36,12 @@ const projects = [
   },
   {
     id: 4,
-    title: "AlgoOps",
-    category: "DSA & Database",
+    title: "Argus Panoptes",
+    category: "DS & Algorithms",
     stack: "TS • Framer • Shiki • NextJS",
-    image: algoOpsImg,
-    codeLink: "https://github.com/lxppyter/algo-ops",
-    previewLink: "https://algo-ops.netlify.app",
+    image: argusImg,
+    codeLink: "https://github.com/lxppyter/argus-panoptes",
+    previewLink: "https://argus-panoptes.netlify.app",
   },
 ];
 

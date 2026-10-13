@@ -27,7 +27,7 @@ const Contact = () => {
       <div className="max-w-4xl mx-auto contact-reveal">
         {/* Section Tag */}
         <span className="text-accent uppercase tracking-widest text-sm font-mono font-bold mb-8 block">
-          04 // System Distribution
+          FINAL // System Distribution
         </span>
 
         {/* Main Authority Headline */}
