@@ -1,196 +1,171 @@
-import { useRef, useState, useEffect } from "react";
-import gsap from "gsap";
-
-import uniemImg from "../../assets/projects/uniem.png";
-import kivvatImg from "../../assets/projects/kivvat.png";
-import argusImg from "../../assets/projects/argus-panoptes.png";
-import ottricImg from "../../assets/projects/ottric.png";
+import uniemImg from '../../assets/projects/uniem.webp';
+import uniemSmall from '../../assets/projects/uniem-800.webp';
+import ottricImg from '../../assets/projects/ottric.webp';
+import ottricSmall from '../../assets/projects/ottric-800.webp';
+import kivvatImg from '../../assets/projects/kivvat.webp';
+import kivvatSmall from '../../assets/projects/kivvat-800.webp';
+import argusImg from '../../assets/projects/argus-panoptes.webp';
+import argusSmall from '../../assets/projects/argus-panoptes-800.webp';
 
 const projects = [
   {
     id: 1,
-    title: "Uniem SaaS",
-    category: "Full-Stack SaaS Development",
-    stack: "TS • NestJS • NextJS • PostgreSQL",
+    title: 'Uniem SaaS',
+    category: 'Full-Stack SaaS Development',
+    stack: 'TS • NestJS • NextJS • PostgreSQL',
     image: uniemImg,
-    codeLink: "https://github.com/lxppyter#-private-projects-showcase",
+    imageSmall: uniemSmall,
+    codeLink: 'https://github.com/lxppyter/uniem-saas',
     previewLink: null,
   },
   {
     id: 2,
-    title: "Ottric.",
-    category: "Security for Everyone",
-    stack: "NextJS • Express • PostgreSQL • TS",
+    title: 'Ottric.',
+    category: 'Security for Everyone',
+    stack: 'NextJS • NestJS • PostgreSQL • TS',
     image: ottricImg,
-    codeLink: "https://github.com/lxppyter/Ottric",
+    imageSmall: ottricSmall,
+    codeLink: 'https://github.com/lxppyter/Ottric',
     previewLink: null,
   },
   {
     id: 3,
-    title: "Kivvat",
-    category: "Zero-Data Access | Agentless",
-    stack: "NestJS • NextJS • AWS/Azure/GCP SDK • PostgreSQL/Prisma",
+    title: 'Kivvat',
+    category: 'Zero-Data Access | Agentless',
+    stack: 'NestJS • NextJS • AWS/Azure/GCP SDK • PostgreSQL/Prisma',
     image: kivvatImg,
-    codeLink: "https://github.com/lxppyter/kivvat",
+    imageSmall: kivvatSmall,
+    codeLink: 'https://github.com/lxppyter/kivvat',
     previewLink: null,
   },
   {
     id: 4,
-    title: "Argus Panoptes",
-    category: "DS & Algorithms",
-    stack: "TS • Framer • Shiki • NextJS",
+    title: 'Argus Panoptes',
+    category: 'DS & Algorithms',
+    stack: 'TS • Framer • Shiki • NextJS',
     image: argusImg,
-    codeLink: "https://github.com/lxppyter/argus-panoptes",
-    previewLink: "https://argus-panoptes.netlify.app",
+    imageSmall: argusSmall,
+    codeLink: 'https://github.com/lxppyter/argus-panoptes',
+    previewLink: 'https://argus-panoptes.netlify.app',
   },
 ];
 
-const Work = () => {
-  const componentRef = useRef(null);
-  const revealRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(null);
+const STRIPS = 8;
 
-  useEffect(() => {
-    // Move reveal image with cursor
-    const moveReveal = (e) => {
-      gsap.to(revealRef.current, {
-        x: e.clientX,
-        y: e.clientY,
-        duration: 0.5,
-        ease: "power2.out",
-      });
-    };
-
-    window.addEventListener("mousemove", moveReveal);
-    return () => window.removeEventListener("mousemove", moveReveal);
-  }, []);
-
-  const handleMouseEnter = (index) => {
-    setActiveIndex(index);
-    gsap.to(revealRef.current, {
-      scale: 1,
-      opacity: 1,
-      duration: 0.3,
-      ease: "power2.out",
-    });
+/**
+ * One horizontal slice of the preview, overlapping the next by a hair. Each is
+ * only as tall as its slice, so moving it costs next to nothing.
+ */
+const stripStyle = (image, i) => {
+  const top = (i / STRIPS) * 100;
+  const height = Math.min(100 / STRIPS + 0.4, 100 - top);
+  return {
+    top: `${top}%`,
+    height: `${height}%`,
+    backgroundImage: `url(${image})`,
+    backgroundSize: `100% ${10000 / height}%`,
+    backgroundPosition: `0 ${(top / (100 - height)) * 100}%`,
   };
+};
 
-  const handleMouseLeave = () => {
-    setActiveIndex(null);
-    gsap.to(revealRef.current, {
-      scale: 0.5,
-      opacity: 0,
-      duration: 0.3,
-      ease: "power2.out",
-    });
-  };
+const ProjectLink = ({ href, label, title }) =>
+  href ? (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      [ {label} ]<span className="sr-only"> {title}</span>
+    </a>
+  ) : (
+    <span className="is-unavailable" title={`${label} not available`}>
+      [ {label} ]<span className="sr-only"> not available</span>
+    </span>
+  );
 
-  return (
-    <section
-      ref={componentRef}
-      id="work"
-      className="py-20 bg-dark text-light relative overflow-hidden"
-    >
-      {/* Floating Reveal Image */}
-      <div
-        ref={revealRef}
-        className="fixed top-0 left-0 w-[640px] aspect-video rounded-none border-2 border-white overflow-hidden pointer-events-none z-30 opacity-0 -translate-x-1/2 -translate-y-1/2 hidden md:block bg-dark mix-blend-normal"
-        style={{ transform: "translate(-50%, -50%) scale(0.5)" }}
-      >
-        {projects.map((project, index) => (
-          <img
-            key={project.id}
-            src={project.image}
-            alt={project.title}
-            className={`absolute inset-0 w-full h-full object-cover block ${activeIndex === index ? "opacity-100" : "opacity-0"}`}
-          />
+const Project = ({ project, index }) => (
+  <li className="project" data-project>
+    <span className="project-fill" aria-hidden="true" data-fill />
+    <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
+    <h3 data-title>{project.title}</h3>
+
+    <div className="project-meta">
+      <p className="project-category">{project.category}</p>
+      <p className="project-stack">{project.stack}</p>
+      <p className="project-links" data-links>
+        <ProjectLink
+          href={project.codeLink}
+          label="Code"
+          title={project.title}
+        />
+        <ProjectLink
+          href={project.previewLink}
+          label="Preview"
+          title={project.title}
+        />
+      </p>
+    </div>
+
+    {/* For touch screens, and for visitors without motion or JavaScript */}
+    <div className="project-shot shot" data-shot>
+      <img
+        sizes="(max-width: 899px) 92vw, 28rem"
+        srcSet={`${project.imageSmall} 800w, ${project.image} 1600w`}
+        src={project.image}
+        width="1600"
+        height="900"
+        alt={`${project.title} home page`}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </li>
+);
+
+/**
+ * With a mouse, one preview stays just behind the pointer. Each layer has one job:
+ * .preview follows and bends, the mask opens, the inner layer lags behind,
+ * every screenshot is cut into strips that glitch into place, and a red
+ * curtain leads each one in.
+ */
+const Preview = () => (
+  <div className="preview" aria-hidden="true" data-preview>
+    <div className="preview-mask" data-preview-mask>
+      <div className="preview-inner" data-preview-inner>
+        {projects.map(({ id, imageSmall }) => (
+          <div
+            key={id}
+            className="preview-slide"
+            data-slide
+            data-image={imageSmall}
+          >
+            {Array.from({ length: STRIPS }, (_, i) => (
+              <div
+                key={i}
+                className="preview-strip"
+                style={stripStyle(imageSmall, i)}
+              />
+            ))}
+          </div>
         ))}
       </div>
+      <div className="preview-curtain" data-preview-curtain />
+    </div>
+  </div>
+);
 
-      <div className="w-full">
-        <div className="px-6 md:px-12 mb-6 border-b border-white/10 pb-4 flex justify-between items-end">
-          <h2 className="text-sm font-sans uppercase tracking-widest text-accent">
-            Selected Work
-          </h2>
-          <span className="text-sm font-mono text-gray-500">
-            [ {projects.length} ]
-          </span>
-        </div>
+const Work = () => (
+  <section id="work" className="work" aria-labelledby="work-title" data-work>
+    <div className="work-head">
+      <h2 id="work-title" className="label">
+        Selected Work
+      </h2>
+      <span>[ {projects.length} ]</span>
+    </div>
 
-        <div className="px-6 md:px-12 mb-8 flex justify-end">
-          <p className="font-serif italic text-white/50 text-right text-lg md:text-xl">
-            Systems built not merely to function—they obey absolute
-            architectural mechanics.
-          </p>
-        </div>
-
-        <div className="flex flex-col w-full border-t-2 border-white/20">
-          {projects.map((project, index) => (
-            <div
-              key={project.id}
-              className="group w-full py-12 md:py-20 border-b-2 border-white/20 hover:bg-white hover:text-dark transition-colors duration-0 cursor-none relative z-20 flex flex-col md:flex-row items-start md:items-center justify-between px-6 md:px-12"
-              onMouseEnter={() => handleMouseEnter(index)}
-              onMouseLeave={handleMouseLeave}
-            >
-              <span className="font-mono text-2xl md:text-3xl mb-4 md:mb-0 opacity-50 group-hover:opacity-100 transition-opacity">
-                {(index + 1).toString().padStart(2, "0")}
-              </span>
-
-              <h3 className="text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter leading-none transition-transform duration-300 group-hover:translate-x-10 text-center md:text-left flex-1 mx-4 md:mx-12">
-                {project.title}
-              </h3>
-
-              <div className="mt-4 md:mt-0 flex flex-col items-end opacity-100 transition-opacity duration-0 self-start md:self-center">
-                <span className="border border-current rounded-full px-4 py-1 font-mono text-xs uppercase tracking-wider mb-2">
-                  {project.category}
-                </span>
-                <span className="font-mono text-[10px] md:text-xs text-gray-500 uppercase tracking-widest mb-2">
-                  {project.stack}
-                </span>
-                <div className="flex gap-4">
-                  {project.codeLink ? (
-                    <a
-                      href={project.codeLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono text-[10px] md:text-xs uppercase tracking-widest hover:text-accent transition-colors z-20"
-                    >
-                      [ Code ]
-                    </a>
-                  ) : (
-                    <span
-                      className="font-mono text-[10px] md:text-xs uppercase tracking-widest text-gray-600 cursor-not-allowed hover:shake z-20"
-                      title="Code not available"
-                    >
-                      [ Code ]
-                    </span>
-                  )}
-
-                  {project.previewLink ? (
-                    <a
-                      href={project.previewLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono text-[10px] md:text-xs uppercase tracking-widest hover:text-accent transition-colors z-20"
-                    >
-                      [ Preview ]
-                    </a>
-                  ) : (
-                    <span
-                      className="font-mono text-[10px] md:text-xs uppercase tracking-widest text-gray-600 cursor-not-allowed hover:shake z-20"
-                      title="Preview not available"
-                    >
-                      [ Preview ]
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+    <ol className="projects" data-projects>
+      {projects.map((project, index) => (
+        <Project key={project.id} project={project} index={index} />
+      ))}
+    </ol>
+    <Preview />
+  </section>
+);
 
 export default Work;

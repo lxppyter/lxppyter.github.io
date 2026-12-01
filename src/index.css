@@ -1,76 +1,1014 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter', sans-serif;
-  --font-serif: 'Playfair Display', serif;
-  
-  --color-dark: #0e0e0e;
-  --color-light: #f3f3f3;
-  --color-accent: #c5ff41;
+  --font-sans: "Inter Variable", "Inter", sans-serif;
+  --font-serif: "Playfair Display Variable", "Playfair Display", serif;
+
+  --color-ground: #0b0c0e;
+  --color-raised: #14161a;
+  --color-rule: #2b2f36;
+  --color-muted: #9299a3;
+  --color-pale: #e8eaed;
+  --color-signal: #e5484d;
+  --color-signal-deep: #b3262b; /* For text on light backgrounds */
 }
 
 @layer base {
+  :root {
+    --edge: clamp(0.625rem, 1.7vw, 1.75rem); /* Where the frame lines stand */
+    --gutter: calc(var(--edge) + clamp(0.875rem, 2.4vw, 2.5rem));
+    --frame: rgb(146 153 163 / 0.24);
+    --nav: 5rem;
+    --section: clamp(5rem, 14vh, 8rem);
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    color-scheme: dark;
+  }
+
   html {
-    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
   }
 
   body {
-    @apply bg-dark text-light font-sans antialiased overflow-x-hidden;
+    background: var(--color-ground);
+    color: var(--color-pale);
+    font-family: var(--font-sans);
+    line-height: 1.625;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
   }
-  
-  /* Force hide native cursor everywhere */
-  html, body, *, *::before, *::after {
-    cursor: none !important;
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-ground);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
 }
 
-/* Grain Effect */
-.grain-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9990;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
+@layer components {
+  .label {
+    color: var(--color-signal);
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
 
-/* Custom Scrollbar Hide */
-::-webkit-scrollbar {
-    width: 0px;
-    background: transparent;
-}
+  /* Two hairlines frame the page. Their mid grey shows on dark and light. */
+  .frame {
+    position: fixed;
+    inset: 0 var(--edge);
+    z-index: 30;
+    pointer-events: none;
+  }
 
-/* Custom Styles for Lenis (Smooth Scroll) */
-html.lenis, html.lenis body {
-  height: auto;
-}
+  .frame span {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 1px;
+    background: var(--frame);
+    transform-origin: top;
+  }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
+  .frame span:nth-child(n + 2) {
+    right: 0;
+    left: auto;
+  }
 
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
+  /* The right line fills in as the page is read */
+  .frame .frame-progress {
+    background: var(--color-muted);
+    transform: scaleY(0);
+  }
 
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
+  /* A real cursor, drawn by the system: it can never lag behind the mouse.
+     The PNGs are for browsers that don't take SVG cursors. */
+  .motion {
+    --cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E%3Cpath d='M3 3L10.07 19.97L12.58 12.58L19.97 10.07L3 3Z' fill='%23e5484d' stroke='%23e5484d' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")
+        4 4,
+      url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAABCklEQVR42u2WIQ6DQBBFkRygogLBAZAc4gvmDkgkgltwgEoOUVlZyQEqUaN6gAoEDQmbEMIGZtndNk3FN7vZvGT2588PGBR8QsG3gM8MCn2DR2jPoCeDagbFvsDhBB1mujIo8zHqegFW6hhUMejkChxrwEovBjUMSl24+roBV2oZlJuace0w2wlWMjKj7qITwsVm1F1UhuDdZtSBT5ORhoNSZkwkkdlYACs9JODUAnBMwhuDIF0SrSHwzqDC5I+VciGsZFBkYy2u5fdSl70w6T6uN8CRqyIQb4zXaQPR5XfpGpzZHLO0c3W2xiwFL/O78AWe53d/tI1IH6j8vvnu1ckU+PiZQv8HO9MbXmUE0/dEcH4AAAAASUVORK5CYII=")
+        4 4,
+      auto;
+    --cursor-dark:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E%3Cpath d='M3 3L10.07 19.97L12.58 12.58L19.97 10.07L3 3Z' fill='%231c1e23' stroke='%231c1e23' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")
+        4 4,
+      url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAABCklEQVR42u2WsQ2DMBBFKRkgRYqvE9K1lAxBwRCUKSnYggFSMgQlZUoGSMkAGSAFBRESlhDCgnNsJ4pS/MaW9aTz178fgDj4hIJvAZ9BHPoGT9ABxA8QVyCOfIHDGTou1IA48zHqagVW6kFcgvjkChxpwEpPENcgTly4utmBK3Ugzk3NuHWYHQQrGZlRd9EL4WIz6i5KQ/BhM+rAp9lI45tSZowlkVlbACvdJeDEAnBKwhbEqXRJdIbAG4gvJn+slAthBYhhYy1u5fda16Mw6T6udsBwVQSinfE6bSC6/C5cgzObY5Z2rt7WmKXgdX5ffIGX+T2820akD1R+t757dTwHfvozhf4PdqYX6Okao+u+NhUAAAAASUVORK5CYII=")
+        4 4,
+      auto;
+    cursor: var(--cursor);
 
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
-}
+    :is(a, .is-unavailable) {
+      cursor: inherit;
+    }
 
-/* Shake Animation for No Preview */
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-2px); }
-  75% { transform: translateX(2px); }
-}
+    /* Soft black only on the contact links, which turn the cursor's own red */
+    .channels a {
+      cursor: var(--cursor-dark);
+    }
+  }
 
-.shake:hover {
-  animation: shake 0.3s ease-in-out;
+  /* Layers of their own for what keeps moving, so it isn't painted again */
+  .motion :is(.nav, .notice, .frame-progress, .hero-line, .project-fill),
+  .preview.is-ready,
+  .preview.is-ready :is(.preview-inner, .preview-curtain) {
+    will-change: transform;
+  }
+
+  /* Loading screen */
+  .preloader {
+    display: none;
+  }
+
+  .will-move:not(.is-loaded) {
+    overflow: hidden;
+
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: block;
+      overflow: hidden;
+      background: var(--color-ground);
+    }
+  }
+
+  /* The opening. The dark around it is a solid shadow, which is a single plain
+     shape to draw. A full-screen mask would cost far more on every frame. */
+  .preloader-iris {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: none;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 2px var(--color-signal),
+      0 0 0 200vmax var(--color-ground);
+    translate: -50% -50%;
+  }
+
+  .will-move:not(.is-loaded) .preloader.is-opening {
+    background: none;
+    contain: strict;
+
+    > :not(.preloader-iris) {
+      visibility: hidden;
+    }
+
+    .preloader-iris {
+      display: block;
+    }
+  }
+
+  /* The line lies exactly on the centre, where the point and the opening are */
+  .preloader-name,
+  .preloader-line,
+  .preloader-status {
+    --width: min(18rem, 64vw);
+    position: absolute;
+    left: calc(50% - var(--width) / 2);
+    width: var(--width);
+  }
+
+  .preloader-name {
+    bottom: calc(50% + 1.25rem);
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .preloader-line {
+    top: 50%;
+    height: 1px;
+    background: var(--color-rule);
+  }
+
+  .preloader-line.is-fill {
+    background: var(--color-pale);
+    transform: scaleX(0);
+    transform-origin: left;
+    will-change: transform;
+  }
+
+  .preloader-status {
+    top: calc(50% + 1rem);
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Every line is as tall as the lens, so the two copies line up exactly */
+  .preloader-phrase {
+    --lens: 5.5rem;
+    position: absolute;
+    top: calc(50% + 3rem);
+    left: 50%;
+    width: max-content;
+    color: var(--color-muted);
+    font-family: var(--font-serif);
+    font-size: clamp(1.125rem, 1.6vw, 1.625rem);
+    font-style: italic;
+    line-height: var(--lens);
+    translate: -50% 0;
+  }
+
+  /* On the text itself, where `text-wrap: pretty` would undo it */
+  .preloader-phrase p {
+    white-space: nowrap;
+  }
+
+  .preloader-sheet {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(100% + 2 * var(--lens));
+    background: var(--color-ground);
+    will-change: transform;
+  }
+
+  .preloader-lens {
+    position: absolute;
+    top: 0;
+    left: calc(var(--lens) / -2);
+    width: var(--lens);
+    height: var(--lens);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--color-signal);
+    color: var(--color-ground);
+    transform: scale(0);
+    will-change: transform;
+  }
+
+  .preloader-lens p {
+    position: absolute;
+    top: 0;
+    left: calc(var(--lens) / 2);
+    will-change: transform;
+  }
+
+  /* As wide as the opening and its ring when they take over */
+  .preloader-point {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px;
+    border-radius: 50%;
+    background: var(--color-signal);
+    transform: scale(0);
+    will-change: transform;
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    padding: 1.25rem var(--gutter);
+    color: #fff;
+    pointer-events: none;
+    transition: color 0.3s;
+  }
+
+  .nav.is-on-light {
+    color: var(--color-ground);
+  }
+
+  /* Without motion nothing can tell it where it is, so it blends instead */
+  html:not(.motion) .nav {
+    mix-blend-mode: difference;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav a {
+    pointer-events: auto;
+  }
+
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+
+  .nav-motto {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Floating notice */
+  .notice {
+    position: fixed;
+    top: 5vh;
+    left: 50%;
+    z-index: 40;
+    width: max-content;
+    max-width: 90vw;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgb(229 72 77 / 0.5);
+    border-radius: 0.5rem;
+    background: rgb(24 13 16 / 0.92);
+    color: var(--color-signal);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-align: center;
+    text-transform: uppercase;
+    translate: -50% 0;
+    pointer-events: none;
+  }
+
+  html:not(.will-move) .notice {
+    position: absolute;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100svh;
+    min-height: 36rem;
+    padding: var(--nav) var(--gutter) 4rem;
+    overflow: clip;
+    user-select: none; /* Holding the mouse down opens the hidden layer */
+  }
+
+  /* A gradient gives the soft edge of a large blur without its cost */
+  .hero-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(62vw, 34rem);
+    aspect-ratio: 1;
+    background: radial-gradient(
+      closest-side,
+      rgb(229 72 77 / 0.2),
+      rgb(229 72 77 / 0.13) 35%,
+      rgb(229 72 77 / 0.04) 70%,
+      transparent
+    );
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+
+  .will-move .hero-glow {
+    animation: breathe 7s ease-in-out infinite alternate paused;
+  }
+
+  .hero.is-visible .hero-glow {
+    animation-play-state: running;
+  }
+
+  @keyframes breathe {
+    to {
+      opacity: 0.65;
+    }
+  }
+
+  .hero-center {
+    position: relative;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: min(15vw, 30svh);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    white-space: nowrap;
+  }
+
+  .hero-line {
+    display: block;
+  }
+
+  .is-outline {
+    color: transparent;
+    -webkit-text-stroke: max(1px, 0.01em) var(--color-pale);
+  }
+
+  .hero-intro {
+    max-width: 48rem;
+    margin: 2rem auto 0;
+    color: var(--color-muted);
+    font-family: var(--font-serif);
+    font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+    font-style: italic;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  /* A round window, and behind it the hidden layer: the hero in reverse.
+     motion.js moves them in opposite directions. */
+  .hero-lens {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1000px;
+    height: 1000px;
+    border-radius: 50%;
+    overflow: hidden;
+    pointer-events: none;
+    transform-origin: 0 0;
+    visibility: hidden;
+    will-change: transform;
+  }
+
+  /* Exactly the size of the hero, whatever the size of the window */
+  .hero-secret {
+    display: grid;
+    place-items: center;
+    width: 100vw;
+    height: 100svh;
+    min-height: 36rem;
+    padding: var(--nav) var(--gutter) 4rem;
+    background: var(--color-signal);
+    color: var(--color-ground);
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
+  .hero-secret .is-outline {
+    -webkit-text-stroke-color: var(--color-ground);
+  }
+
+  .hero-secret .hero-intro {
+    color: inherit;
+  }
+
+  .hero-foot {
+    position: absolute;
+    inset: auto var(--gutter) 2rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* About */
+  .about {
+    padding: var(--section) var(--gutter);
+  }
+
+  .about-head {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .about-head p {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .about-head p:not(.about-source),
+  .chapter h3 {
+    text-transform: uppercase;
+  }
+
+  .chapters {
+    display: grid;
+    gap: 4rem;
+    margin-top: 3rem;
+  }
+
+  .chapter + .chapter {
+    padding-top: 4rem;
+    border-top: 1px solid var(--frame);
+  }
+
+  .chapter h3 {
+    color: var(--color-signal);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .lead {
+    margin-block: 1rem 1.25rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.875rem, 3.6vw, 3.75rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .chapter-body {
+    max-width: 40rem;
+    color: var(--color-muted);
+  }
+
+  /* Work */
+  .work {
+    padding-block: var(--section);
+  }
+
+  .work-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-inline: var(--edge);
+    padding: 0 calc(var(--gutter) - var(--edge)) 1rem;
+    border-bottom: 1px solid var(--frame);
+  }
+
+  .work .label {
+    color: var(--color-pale);
+  }
+
+  .work-head span {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .projects {
+    margin-inline: var(--edge);
+  }
+
+  .project {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: 1rem;
+    padding: 2.5rem calc(var(--gutter) - var(--edge));
+    overflow: clip;
+    transition:
+      color 0.12s,
+      opacity 0.35s var(--ease);
+  }
+
+  .project::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--frame);
+    transform-origin: left;
+    transition: transform 1.2s cubic-bezier(0.87, 0, 0.13, 1);
+  }
+
+  .motion .project:not(.is-drawn)::after {
+    transform: scaleX(0);
+  }
+
+  .project-fill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-pale);
+    transform: translateY(101%);
+  }
+
+  /* motion.js moves the fill and the letters of the title */
+  .project.is-active {
+    color: var(--color-ground);
+  }
+
+  .has-active .project:not(.is-active) {
+    opacity: 0.28;
+  }
+
+  /* The letters roll up to this red copy, so no colour has to be animated */
+  .project .char {
+    text-shadow: 0 1em 0 var(--color-signal);
+  }
+
+  .project-links > :is(:hover, :focus-visible),
+  html:not(.motion) .project:is(:hover, :focus-within) h3 {
+    color: var(--color-signal);
+  }
+
+  .project.is-active .project-links a {
+    text-decoration: underline transparent;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 0.2s;
+  }
+
+  .project.is-active .project-links a:is(:hover, :focus-visible) {
+    text-decoration-color: currentcolor;
+  }
+
+  html:not(.motion) .project:is(:hover, :focus-within) {
+    background: var(--color-pale);
+    color: var(--color-ground);
+  }
+
+  .project h3 {
+    font-size: clamp(2.5rem, 6.8vw, 8rem);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    overflow: clip;
+    text-transform: uppercase;
+  }
+
+  .project-index {
+    font-family: var(--font-mono);
+    font-size: clamp(1.25rem, 2vw, 1.875rem);
+    opacity: 0.5;
+  }
+
+  .project-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .project-category {
+    width: fit-content;
+    padding: 0.25rem 1rem;
+    border: 1px solid;
+    border-radius: 999px;
+  }
+
+  .project-stack {
+    margin-top: 0.6rem;
+    opacity: 0.75;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .project-links > * {
+    padding-block: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .is-unavailable {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* Inline screenshots for touch screens, and the glitch they arrive with */
+  .shot {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-raised);
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Bands that cross the screenshot while it glitches in */
+  .shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-pale);
+    opacity: 0;
+  }
+
+  .motion .shot.is-live {
+    img {
+      animation: shot 0.45s steps(1);
+    }
+
+    &::after {
+      animation: shot-bands 0.45s steps(1);
+    }
+  }
+
+  /* The visible band only ever grows, so the image tears without flashing */
+  @keyframes shot {
+    0% {
+      clip-path: inset(42% 0 34% 0);
+      transform: translateX(-2%);
+    }
+    25% {
+      clip-path: inset(18% 0 34% 0);
+      transform: translateX(1.4%);
+    }
+    50% {
+      clip-path: inset(18% 0 6% 0);
+      transform: translateX(-0.6%);
+    }
+    75%,
+    100% {
+      clip-path: inset(0);
+      transform: none;
+    }
+  }
+
+  @keyframes shot-bands {
+    0% {
+      opacity: 0.75;
+      clip-path: inset(50% 30% 42% 0);
+    }
+    25% {
+      opacity: 0.6;
+      clip-path: inset(24% 0 70% 42%);
+    }
+    50% {
+      opacity: 0.45;
+      clip-path: inset(78% 18% 18% 0);
+    }
+    75%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* The preview behind the pointer; motion.js drives every layer */
+  .preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 45;
+    display: none;
+    width: clamp(18rem, 25vw, 28rem);
+    aspect-ratio: 16 / 9;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .preview.is-ready {
+    display: block;
+  }
+
+  .preview-mask,
+  .preview-inner,
+  .preview-slide,
+  .preview-curtain {
+    position: absolute;
+    inset: 0;
+  }
+
+  .preview-curtain {
+    background: var(--color-signal);
+  }
+
+  .preview-mask {
+    overflow: hidden;
+    background: var(--color-raised);
+  }
+
+  .preview-slide {
+    overflow: hidden;
+    background: var(--color-raised);
+  }
+
+  .preview-strip {
+    position: absolute;
+    inset-inline: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .will-move .project-shot {
+      display: none;
+    }
+  }
+
+  @media not all and (hover: hover) and (pointer: fine) {
+    .motion .project-shot:not(.is-live) {
+      opacity: 0;
+    }
+  }
+
+  /* Contact */
+  .contact {
+    padding: var(--section) var(--gutter);
+    background: var(--color-pale);
+    color: var(--color-ground);
+  }
+
+  .contact-tag {
+    color: var(--color-signal-deep);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .contact h2 {
+    margin-top: 1.5rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.25rem, 6.4vw, 7rem);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  .contact h2 em {
+    color: #5a616c;
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: 3rem;
+    margin-top: clamp(3rem, 8vh, 5rem);
+  }
+
+  .contact-copy {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    max-width: 30rem;
+  }
+
+  .channels {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+
+  .channels a {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-ground);
+    color: var(--color-pale);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.3s ease-out,
+      color 0.3s ease-out;
+  }
+
+  .channels a:is(:hover, :focus-visible) {
+    background: var(--color-signal);
+    color: var(--color-ground);
+  }
+
+  .channels a:focus-visible {
+    outline-color: var(--color-ground);
+  }
+
+  .channel-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .channel-role {
+    margin-left: auto;
+  }
+
+  .channels svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.75;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .channels a:is(:hover, :focus-visible) svg {
+    transform: translate(0.25rem, -0.25rem);
+  }
+
+  /* Footer */
+  .footer {
+    padding: 1.25rem var(--gutter) 0;
+    overflow: clip;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-info {
+    display: grid;
+    gap: 0.5rem 2rem;
+  }
+
+  .footer-notice {
+    color: var(--color-pale);
+  }
+
+  .footer-mark {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: clamp(1rem, 1.6vw, 1.75rem);
+    overflow: hidden;
+  }
+
+  .footer-mark text {
+    fill: var(--color-pale);
+    font-family: var(--font-serif);
+    font-size: 1000px;
+    font-weight: 700;
+    letter-spacing: 0;
+    font-kerning: none;
+  }
+
+  @media (min-width: 900px) {
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 3rem;
+    }
+
+    .about-head {
+      position: sticky;
+      top: calc(var(--nav) + 2rem);
+      align-self: start;
+    }
+
+    .chapters {
+      margin-top: 0;
+      padding-left: 3rem;
+      border-left: 1px solid var(--frame);
+    }
+
+    .project {
+      grid-template-columns: clamp(3.5rem, 6vw, 6rem) 1fr auto;
+      align-items: center;
+      gap: 0 1.5rem;
+      padding-block: clamp(1.5rem, 3.6vh, 4rem);
+    }
+
+    .project h3 {
+      font-size: clamp(2.5rem, 6.4vw, 8rem);
+      white-space: nowrap;
+    }
+
+    .project-meta {
+      display: grid;
+      justify-items: end;
+      text-align: right;
+    }
+
+    .project-links > * {
+      padding-block: 0.4rem 0;
+    }
+
+    .project-shot {
+      grid-column: 2;
+      width: min(100%, 28rem);
+      margin-top: 1.5rem;
+    }
+
+    .contact-grid {
+      grid-template-columns: 5fr 7fr;
+      gap: 2rem;
+    }
+
+    /* One line at any width: the text scales down instead of wrapping */
+    .footer-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5vw;
+      font-size: min(0.875rem, 0.86vw);
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .notice {
+      top: 5rem;
+      font-size: 0.625rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project,
+    .project-links a,
+    .channels a,
+    .channels svg {
+      transition: none;
+    }
+  }
 }
