@@ -1,7 +1,6 @@
 const channels = [
   { name: "GitHub", role: "Source", href: "https://github.com/lxppyter" },
   { name: "X", role: "Tweets", href: "https://x.com/lxppyter" },
-  { name: "Threads", role: "Posts", href: "https://www.threads.com/@lxppyter" },
 ];
 
 const Contact = () => (
@@ -21,8 +20,7 @@ const Contact = () => (
         </p>
         <p>
           Research and execution reserved strictly for fundamental system
-          mechanics, absolute architectural control, and empirical ground
-          truth.
+          mechanics, absolute architectural control, and empirical ground truth.
         </p>
       </div>
 

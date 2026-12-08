@@ -1,64 +1,64 @@
-import muninnImg from '../../assets/projects/muninn.webp';
-import muninnSmall from '../../assets/projects/muninn-800.webp';
-import uniemImg from '../../assets/projects/uniem.webp';
-import uniemSmall from '../../assets/projects/uniem-800.webp';
-import ottricImg from '../../assets/projects/ottric.webp';
-import ottricSmall from '../../assets/projects/ottric-800.webp';
-import kivvatImg from '../../assets/projects/kivvat.webp';
-import kivvatSmall from '../../assets/projects/kivvat-800.webp';
-import argusImg from '../../assets/projects/argus-panoptes.webp';
-import argusSmall from '../../assets/projects/argus-panoptes-800.webp';
+import muninnImg from "../../assets/projects/muninn.webp";
+import muninnSmall from "../../assets/projects/muninn-800.webp";
+import uniemImg from "../../assets/projects/uniem.webp";
+import uniemSmall from "../../assets/projects/uniem-800.webp";
+import ottricImg from "../../assets/projects/ottric.webp";
+import ottricSmall from "../../assets/projects/ottric-800.webp";
+import kivvatImg from "../../assets/projects/kivvat.webp";
+import kivvatSmall from "../../assets/projects/kivvat-800.webp";
+import argusImg from "../../assets/projects/argus-panoptes.webp";
+import argusSmall from "../../assets/projects/argus-panoptes-800.webp";
 
 const projects = [
   {
     id: 0,
-    title: 'Muninn',
-    category: 'PostgreSQL 19 Docs in Turkish',
-    stack: 'NextJS • MDX • PostgreSQL 19 • Docker',
+    title: "Muninn.",
+    category: "PostgreSQL 19 Docs in Turkish",
+    stack: "NextJS • MDX • PostgreSQL 19 • Docker",
     image: muninnImg,
     imageSmall: muninnSmall,
-    codeLink: 'https://github.com/lxppyter/muninn',
-    previewLink: 'https://lxppyter.github.io/muninn/',
+    codeLink: "https://github.com/lxppyter/muninn",
+    previewLink: "https://lxppyter.github.io/muninn/",
   },
   {
     id: 1,
-    title: 'Uniem SaaS',
-    category: 'Full-Stack SaaS Development',
-    stack: 'TS • NestJS • NextJS • PostgreSQL',
+    title: "Uniem SaaS",
+    category: "Full-Stack SaaS Development",
+    stack: "TS • NestJS • NextJS • PostgreSQL",
     image: uniemImg,
     imageSmall: uniemSmall,
-    codeLink: 'https://github.com/lxppyter/uniem-saas',
+    codeLink: "https://github.com/lxppyter/uniem-saas",
     previewLink: null,
   },
   {
     id: 2,
-    title: 'Ottric.',
-    category: 'Security for Everyone',
-    stack: 'NextJS • NestJS • PostgreSQL • TS',
+    title: "Ottric.",
+    category: "Security for Everyone",
+    stack: "NextJS • NestJS • PostgreSQL • TS",
     image: ottricImg,
     imageSmall: ottricSmall,
-    codeLink: 'https://github.com/lxppyter/Ottric',
+    codeLink: "https://github.com/lxppyter/Ottric",
     previewLink: null,
   },
   {
     id: 3,
-    title: 'Kivvat',
-    category: 'Zero-Data Access | Agentless',
-    stack: 'NestJS • NextJS • AWS/Azure/GCP SDK • PostgreSQL/Prisma',
+    title: "Kivvat",
+    category: "Zero-Data Access | Agentless",
+    stack: "NestJS • NextJS • AWS/Azure/GCP SDK • PostgreSQL/Prisma",
     image: kivvatImg,
     imageSmall: kivvatSmall,
-    codeLink: 'https://github.com/lxppyter/kivvat',
+    codeLink: "https://github.com/lxppyter/kivvat",
     previewLink: null,
   },
   {
     id: 4,
-    title: 'Argus Panoptes',
-    category: 'DS & Algorithms',
-    stack: 'TS • Framer • Shiki • NextJS',
+    title: "Argus Panoptes",
+    category: "DS & Algorithms",
+    stack: "TS • Framer • Shiki • NextJS",
     image: argusImg,
     imageSmall: argusSmall,
-    codeLink: 'https://github.com/lxppyter/argus-panoptes',
-    previewLink: 'https://lxppyter.github.io/argus-panoptes/',
+    codeLink: "https://github.com/lxppyter/argus-panoptes",
+    previewLink: "https://lxppyter.github.io/argus-panoptes/",
   },
 ];
 
@@ -94,7 +94,7 @@ const ProjectLink = ({ href, label, title }) =>
 const Project = ({ project, index }) => (
   <li className="project" data-project>
     <span className="project-fill" aria-hidden="true" data-fill />
-    <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
+    <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
     <h3 data-title>{project.title}</h3>
 
     <div className="project-meta">
