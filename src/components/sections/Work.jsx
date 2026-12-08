@@ -1,3 +1,5 @@
+import muninnImg from '../../assets/projects/muninn.webp';
+import muninnSmall from '../../assets/projects/muninn-800.webp';
 import uniemImg from '../../assets/projects/uniem.webp';
 import uniemSmall from '../../assets/projects/uniem-800.webp';
 import ottricImg from '../../assets/projects/ottric.webp';
@@ -8,6 +10,16 @@ import argusImg from '../../assets/projects/argus-panoptes.webp';
 import argusSmall from '../../assets/projects/argus-panoptes-800.webp';
 
 const projects = [
+  {
+    id: 0,
+    title: 'Muninn',
+    category: 'PostgreSQL 19 Docs in Turkish',
+    stack: 'NextJS • MDX • PostgreSQL 19 • Docker',
+    image: muninnImg,
+    imageSmall: muninnSmall,
+    codeLink: 'https://github.com/lxppyter/muninn',
+    previewLink: 'https://lxppyter.github.io/muninn/',
+  },
   {
     id: 1,
     title: 'Uniem SaaS',
@@ -46,7 +58,7 @@ const projects = [
     image: argusImg,
     imageSmall: argusSmall,
     codeLink: 'https://github.com/lxppyter/argus-panoptes',
-    previewLink: 'https://argus-panoptes.netlify.app',
+    previewLink: 'https://lxppyter.github.io/argus-panoptes/',
   },
 ];
 
