@@ -1,7 +1,5 @@
 import muninnImg from "../../assets/projects/muninn.webp";
 import muninnSmall from "../../assets/projects/muninn-800.webp";
-import uniemImg from "../../assets/projects/uniem.webp";
-import uniemSmall from "../../assets/projects/uniem-800.webp";
 import ottricImg from "../../assets/projects/ottric.webp";
 import ottricSmall from "../../assets/projects/ottric-800.webp";
 import kivvatImg from "../../assets/projects/kivvat.webp";
@@ -22,16 +20,6 @@ const projects = [
   },
   {
     id: 1,
-    title: "Uniem SaaS",
-    category: "Full-Stack SaaS Development",
-    stack: "TS • NestJS • NextJS • PostgreSQL",
-    image: uniemImg,
-    imageSmall: uniemSmall,
-    codeLink: "https://github.com/lxppyter/uniem-saas",
-    previewLink: null,
-  },
-  {
-    id: 2,
     title: "Ottric.",
     category: "Security for Everyone",
     stack: "NextJS • NestJS • PostgreSQL • TS",
@@ -41,7 +29,7 @@ const projects = [
     previewLink: null,
   },
   {
-    id: 3,
+    id: 2,
     title: "Kivvat",
     category: "Zero-Data Access | Agentless",
     stack: "NestJS • NextJS • AWS/Azure/GCP SDK • PostgreSQL/Prisma",
@@ -51,7 +39,7 @@ const projects = [
     previewLink: null,
   },
   {
-    id: 4,
+    id: 3,
     title: "Argus Panoptes",
     category: "DS & Algorithms",
     stack: "TS • Framer • Shiki • NextJS",
