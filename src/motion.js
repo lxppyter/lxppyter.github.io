@@ -806,6 +806,25 @@ function inlineShots() {
   return () => observer.disconnect();
 }
 
+/** The Turkish-only terminal types its command once, when it comes on screen. */
+function terminalReveal() {
+  const terminal = $('[data-terminal]');
+  if (!terminal) return () => {};
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      terminal.classList.add('is-live');
+      observer.disconnect();
+    },
+    { threshold: 0.35 },
+  );
+  observer.observe(terminal);
+  return () => {
+    observer.disconnect();
+    terminal.classList.remove('is-live');
+  };
+}
+
 /** Starts all motion and returns a function that undoes it. */
 export function startMotion() {
   const root = document.documentElement;
@@ -813,6 +832,7 @@ export function startMotion() {
 
   const lenis = createLenis();
   const stopAnchors = cleanAnchors(lenis);
+  const stopTerminal = terminalReveal();
   const media = gsap.matchMedia();
   media.add(MOUSE, () => projectHover());
   media.add(`not all and ${MOUSE}`, () => inlineShots());
@@ -825,6 +845,7 @@ export function startMotion() {
 
   return () => {
     stopAnchors();
+    stopTerminal();
     lens.destroy();
     context.revert();
     media.revert();

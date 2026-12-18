@@ -1,23 +1,10 @@
-import muninnImg from "../../assets/projects/muninn.webp";
-import muninnSmall from "../../assets/projects/muninn-800.webp";
 import ottricImg from "../../assets/projects/ottric.webp";
 import ottricSmall from "../../assets/projects/ottric-800.webp";
 import kivvatImg from "../../assets/projects/kivvat.webp";
 import kivvatSmall from "../../assets/projects/kivvat-800.webp";
-import argusImg from "../../assets/projects/argus-panoptes.webp";
-import argusSmall from "../../assets/projects/argus-panoptes-800.webp";
+import Classified from "./Classified";
 
 const projects = [
-  {
-    id: 0,
-    title: "Muninn.",
-    category: "PostgreSQL 19 Docs in Turkish",
-    stack: "NextJS • MDX • PostgreSQL 19 • Docker",
-    image: muninnImg,
-    imageSmall: muninnSmall,
-    codeLink: "https://github.com/lxppyter/muninn",
-    previewLink: "https://lxppyter.github.io/muninn/",
-  },
   {
     id: 1,
     title: "Ottric.",
@@ -37,16 +24,6 @@ const projects = [
     imageSmall: kivvatSmall,
     codeLink: "https://github.com/lxppyter/kivvat",
     previewLink: null,
-  },
-  {
-    id: 3,
-    title: "Argus Panoptes",
-    category: "DS & Algorithms",
-    stack: "TS • Framer • Shiki • NextJS",
-    image: argusImg,
-    imageSmall: argusSmall,
-    codeLink: "https://github.com/lxppyter/argus-panoptes",
-    previewLink: "https://lxppyter.github.io/argus-panoptes/",
   },
 ];
 
@@ -165,6 +142,7 @@ const Work = () => (
       ))}
     </ol>
     <Preview />
+    <Classified />
   </section>
 );
 
