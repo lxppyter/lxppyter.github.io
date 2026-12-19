@@ -1,6 +1,6 @@
 # lxppyter
 
-**EN** | [TR](README.md)
+[TR](README.md) | **EN**
 
 The source code of my personal site: a one-page portfolio about who I am and my selected work.
 

@@ -1,6 +1,6 @@
 # lxppyter
 
-[EN](README.en.md) | **TR**
+**TR** | [EN](README.en.md)
 
 Kişisel sitemin kaynak kodu: kim olduğumu ve seçtiğim projeleri anlatan tek sayfalık bir portfolyo.
 
