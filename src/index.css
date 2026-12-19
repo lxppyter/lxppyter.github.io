@@ -398,22 +398,37 @@
     text-align: center;
   }
 
+  /* The letters are drawings (CutText.jsx), so the size is their height */
   .hero-title {
-    font-family: var(--font-serif);
-    font-size: min(15vw, 30svh);
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    line-height: 0.95;
-    white-space: nowrap;
+    --cap: min(9.2vw, 20svh);
   }
 
   .hero-line {
     display: block;
   }
 
-  .is-outline {
-    color: transparent;
-    -webkit-text-stroke: max(1px, 0.01em) var(--color-pale);
+  .hero-line + .hero-line {
+    margin-top: calc(var(--cap) * 0.28);
+  }
+
+  .cut-text {
+    display: block;
+    height: calc(var(--cap) * 1.06);
+    margin-inline: auto;
+    fill: currentColor;
+  }
+
+  .is-outline .cut-text {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  /* Small letters need a relatively thicker line to stay visible */
+  @media (max-width: 47.99rem) {
+    .is-outline .cut-text {
+      stroke-width: 3.2;
+    }
   }
 
   .hero-intro {
@@ -455,10 +470,6 @@
     color: var(--color-ground);
     transform-origin: 0 0;
     will-change: transform;
-  }
-
-  .hero-secret .is-outline {
-    -webkit-text-stroke-color: var(--color-ground);
   }
 
   .hero-secret .hero-intro {

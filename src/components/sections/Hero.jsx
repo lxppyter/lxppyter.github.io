@@ -1,3 +1,5 @@
+import CutText from "../ui/CutText";
+
 const Hero = () => (
   <section id="top" className="hero" data-hero>
     <div className="hero-glow" aria-hidden="true" />
@@ -5,10 +7,10 @@ const Hero = () => (
     <div className="hero-center">
       <h1 className="hero-title">
         <span className="hero-line" data-drift="12">
-          SYSTEMS
+          <CutText>SYSTEMS</CutText>
         </span>{' '}
         <span className="hero-line is-outline" data-drift="-12">
-          ENGINEER
+          <CutText>ENGINEER</CutText>
         </span>
       </h1>
       <p className="hero-intro">
@@ -23,10 +25,10 @@ const Hero = () => (
         <div className="hero-center">
           <p className="hero-title">
             <span className="hero-line" data-drift="12">
-              JUST THE
+              <CutText>JUST THE</CutText>
             </span>
             <span className="hero-line is-outline" data-drift="-12">
-              SOURCE.
+              <CutText>SOURCE.</CutText>
             </span>
           </p>
           <p className="hero-intro">
