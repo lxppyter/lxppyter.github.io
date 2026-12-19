@@ -1,6 +1,6 @@
 # lxppyter.github.io
 
-[EN](README.en.md) | **TR**
+**TR** | [EN](README.en.md)
 
 Kişisel sitemin yayındaki hâli: kim olduğumu ve seçtiğim projeleri anlatan tek sayfalık bir portfolyo.
 
