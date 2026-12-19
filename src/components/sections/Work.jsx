@@ -2,8 +2,9 @@ import ottricImg from "../../assets/projects/ottric.webp";
 import ottricSmall from "../../assets/projects/ottric-800.webp";
 import kivvatImg from "../../assets/projects/kivvat.webp";
 import kivvatSmall from "../../assets/projects/kivvat-800.webp";
-import Classified from "./Classified";
 
+// Projects without a screenshot go last: the hover preview matches rows and
+// screenshots by their position.
 const projects = [
   {
     id: 1,
@@ -24,6 +25,11 @@ const projects = [
     imageSmall: kivvatSmall,
     codeLink: "https://github.com/lxppyter/kivvat",
     previewLink: null,
+  },
+  {
+    id: 3,
+    title: "UNIEM",
+    status: "In development",
   },
 ];
 
@@ -63,35 +69,45 @@ const Project = ({ project, index }) => (
     <h3 data-title>{project.title}</h3>
 
     <div className="project-meta">
-      <p className="project-category">{project.category}</p>
-      <p className="project-stack">{project.stack}</p>
+      {project.category && (
+        <p className="project-category">{project.category}</p>
+      )}
+      {project.stack && <p className="project-stack">{project.stack}</p>}
       <p className="project-links" data-links>
-        <ProjectLink
-          href={project.codeLink}
-          label="Code"
-          title={project.title}
-        />
-        <ProjectLink
-          href={project.previewLink}
-          label="Preview"
-          title={project.title}
-        />
+        {project.status ? (
+          <span className="is-status">{project.status}</span>
+        ) : (
+          <>
+            <ProjectLink
+              href={project.codeLink}
+              label="Code"
+              title={project.title}
+            />
+            <ProjectLink
+              href={project.previewLink}
+              label="Preview"
+              title={project.title}
+            />
+          </>
+        )}
       </p>
     </div>
 
     {/* For touch screens, and for visitors without motion or JavaScript */}
-    <div className="project-shot shot" data-shot>
-      <img
-        sizes="(max-width: 899px) 92vw, 28rem"
-        srcSet={`${project.imageSmall} 800w, ${project.image} 1600w`}
-        src={project.image}
-        width="1600"
-        height="900"
-        alt={`${project.title} home page`}
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
+    {project.image && (
+      <div className="project-shot shot" data-shot>
+        <img
+          sizes="(max-width: 899px) 92vw, 28rem"
+          srcSet={`${project.imageSmall} 800w, ${project.image} 1600w`}
+          src={project.image}
+          width="1600"
+          height="900"
+          alt={`${project.title} home page`}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    )}
   </li>
 );
 
@@ -105,7 +121,7 @@ const Preview = () => (
   <div className="preview" aria-hidden="true" data-preview>
     <div className="preview-mask" data-preview-mask>
       <div className="preview-inner" data-preview-inner>
-        {projects.map(({ id, imageSmall }) => (
+        {projects.filter(({ image }) => image).map(({ id, imageSmall }) => (
           <div
             key={id}
             className="preview-slide"
@@ -142,7 +158,6 @@ const Work = () => (
       ))}
     </ol>
     <Preview />
-    <Classified />
   </section>
 );
 

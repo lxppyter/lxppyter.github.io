@@ -673,6 +673,10 @@
     opacity: 0.5;
   }
 
+  .is-status {
+    color: var(--color-signal);
+  }
+
   /* Inline screenshots for touch screens, and the glitch they arrive with */
   .shot {
     position: relative;
@@ -798,169 +802,6 @@
 
   @media not all and (hover: hover) and (pointer: fine) {
     .motion .project-shot:not(.is-live) {
-      opacity: 0;
-    }
-  }
-
-  /* Turkish-only projects: a terminal under Selected Work */
-  .classified {
-    margin: clamp(4rem, 10vh, 6rem) var(--edge) 0;
-  }
-
-  .classified-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding: 0 calc(var(--gutter) - var(--edge)) 1rem;
-    border-bottom: 1px solid var(--frame);
-  }
-
-  .classified-head span {
-    color: var(--color-signal);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-  }
-
-  .terminal {
-    margin: 1.5rem calc(var(--gutter) - var(--edge)) 0;
-    border: 1px solid var(--color-rule);
-    background: var(--color-raised);
-    font-family: var(--font-mono);
-    font-size: clamp(0.75rem, 1vw, 0.9375rem);
-    line-height: 1.7;
-  }
-
-  .term-bar {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.5rem 1.25rem;
-    border-bottom: 1px solid var(--color-rule);
-    color: var(--color-muted);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-  }
-
-  .term-note,
-  .term-cmd,
-  .term-foot {
-    padding-inline: 1.25rem;
-  }
-
-  .term-note {
-    padding-top: 1.25rem;
-    color: var(--color-muted);
-  }
-
-  .term-note strong {
-    color: var(--color-signal);
-    font-weight: 700;
-  }
-
-  .term-cmd {
-    padding-top: 1rem;
-  }
-
-  .term-prompt {
-    color: var(--color-signal);
-  }
-
-  .term-list {
-    padding-block: 0.5rem;
-  }
-
-  .term-list :is(a, .term-row) {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0 1.5rem;
-    padding: 0.5rem 1.25rem;
-    transition:
-      background-color 0.15s,
-      color 0.15s;
-  }
-
-  .term-name {
-    color: var(--color-pale);
-    font-weight: 700;
-  }
-
-  .term-about {
-    grid-column: 1;
-    color: var(--color-muted);
-  }
-
-  .term-act {
-    grid-row: 1;
-    grid-column: 2;
-    white-space: nowrap;
-  }
-
-  .term-list a:is(:hover, :focus-visible) {
-    background: var(--color-signal);
-    color: var(--color-ground);
-    outline-offset: -2px;
-
-    :is(.term-name, .term-about) {
-      color: inherit;
-    }
-  }
-
-  .term-row.is-locked {
-    cursor: not-allowed;
-    opacity: 0.45;
-  }
-
-  .term-foot {
-    padding-block: 0.25rem 1.25rem;
-    color: var(--color-muted);
-  }
-
-  .term-cursor {
-    margin-left: 0.25rem;
-    color: var(--color-signal);
-  }
-
-  /* Typed once: the command grows a character at a time, then the rows show
-     one after another. Hidden rows keep their space, so nothing jumps. */
-  .motion .terminal:not(.is-live) :is(.term-typed, .term-list li, .term-foot) {
-    visibility: hidden;
-  }
-
-  .motion .terminal.is-live .term-typed {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: bottom;
-    white-space: nowrap;
-    animation: term-type 0.9s steps(var(--n)) 0.2s both;
-  }
-
-  .motion .terminal.is-live :is(.term-list li, .term-foot) {
-    animation: term-show 0.01s calc(1.25s + var(--i) * 0.12s) both;
-  }
-
-  .motion .terminal.is-live .term-cursor {
-    animation: term-blink 1s steps(1) infinite;
-  }
-
-  @keyframes term-type {
-    from {
-      width: 0;
-    }
-    to {
-      width: calc(var(--n) * 1ch);
-    }
-  }
-
-  @keyframes term-show {
-    from {
-      visibility: hidden;
-    }
-    to {
-      visibility: visible;
-    }
-  }
-
-  @keyframes term-blink {
-    50% {
       opacity: 0;
     }
   }
@@ -1159,25 +1000,6 @@
     }
   }
 
-  @media (min-width: 900px) {
-    .term-list :is(a, .term-row) {
-      grid-template-columns: minmax(12rem, 18rem) 1fr auto;
-    }
-
-    .term-about,
-    .term-act {
-      grid-row: 1;
-    }
-
-    .term-about {
-      grid-column: 2;
-    }
-
-    .term-act {
-      grid-column: 3;
-    }
-  }
-
   @media (max-width: 899px) {
     .notice {
       top: 5rem;
@@ -1189,8 +1011,7 @@
     .project,
     .project-links a,
     .channels a,
-    .channels svg,
-    .term-list :is(a, .term-row) {
+    .channels svg {
       transition: none;
     }
   }
