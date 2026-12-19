@@ -7,7 +7,7 @@ const chapters = [
         <em>automated convenience</em>.
       </>
     ),
-    body: 'Borrowed intelligence breeds fragile command. When complex architectures fracture, black-box dependency guarantees paralysis.',
+    body: 'Borrowed intelligence is not yours. When the system breaks, it will not be there to explain it.',
   },
   {
     title: '02 / The Principle',
@@ -16,7 +16,7 @@ const chapters = [
         We do not reject tools. We reject the <em>abdication of thought</em>.
       </>
     ),
-    body: 'Automation exists to accelerate execution, not to replace architectural judgment. Mastery demands total ownership of the underlying execution.',
+    body: 'AI is a tool, not a colleague. It can speed up your work. It cannot understand it for you.',
   },
   {
     title: '03 / The Standard',
@@ -26,7 +26,7 @@ const chapters = [
         <em>Just the source.</em>
       </>
     ),
-    body: 'We work from raw specifications, internal execution models, and empirical behavior. No superficial advice. No high-level abstractions.',
+    body: 'Read the source. Run it. Break it. You are human as long as you keep learning.',
   },
 ];
 

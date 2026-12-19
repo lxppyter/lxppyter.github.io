@@ -7,20 +7,19 @@ const Contact = () => (
   <section id="contact" className="contact" aria-labelledby="contact-title">
     <p className="contact-tag">FINAL // System Distribution</p>
     <h2 id="contact-title">
-      Built for infrastructure. <br />
-      <em>Not for hire.</em>
+      Get off their shoulders. <br />
+      <em>Then we talk.</em>
     </h2>
 
     <div className="contact-grid">
       <div className="contact-copy">
         <p>
-          lxppyter operates strictly as an independent research initiative. We
-          do not accept client projects or external consulting. Follow the
-          primary research pipeline across official channels.
+          AI is a tool, not a colleague. If you can do nothing without it, we
+          have nothing to discuss.
         </p>
         <p>
-          Research and execution reserved strictly for fundamental system
-          mechanics, absolute architectural control, and empirical ground truth.
+          If you build, break and understand your own systems, I want to work
+          with you.
         </p>
       </div>
 

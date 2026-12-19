@@ -8,7 +8,7 @@ const Hero = () => (
           SYSTEMS
         </span>{' '}
         <span className="hero-line is-outline" data-drift="-12">
-          ARCHITECT
+          ENGINEER
         </span>
       </h1>
       <p className="hero-intro">
