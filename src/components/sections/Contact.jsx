@@ -14,6 +14,10 @@ const Contact = () => (
     <div className="contact-grid">
       <div className="contact-copy">
         <p>
+          lxppyter operates strictly as an independent research initiative. I
+          do not accept client projects or external consulting.
+        </p>
+        <p>
           AI is a tool, not a colleague. If you can do nothing without it, we
           have nothing to discuss.
         </p>

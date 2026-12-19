@@ -7,16 +7,16 @@ const chapters = [
         <em>automated convenience</em>.
       </>
     ),
-    body: 'Borrowed intelligence is not yours. When the system breaks, it will not be there to explain it.',
+    body: 'Borrowed intelligence breeds fragile command. It is not yours, and it never was. When complex architectures fracture, black-box dependency guarantees paralysis: the tool that wrote the system will not be there to explain it, and neither will the people who never read it.',
   },
   {
     title: '02 / The Principle',
     lead: (
       <>
-        We do not reject tools. We reject the <em>abdication of thought</em>.
+        I do not reject tools. I reject the <em>abdication of thought</em>.
       </>
     ),
-    body: 'AI is a tool, not a colleague. It can speed up your work. It cannot understand it for you.',
+    body: 'Automation exists to accelerate execution, not to replace architectural judgment. AI is a tool, not a colleague. It can speed up your work, but it cannot understand it for you. Mastery demands total ownership of the underlying execution. If you cannot defend a line without asking the machine, that line is not yours.',
   },
   {
     title: '03 / The Standard',
@@ -26,7 +26,7 @@ const chapters = [
         <em>Just the source.</em>
       </>
     ),
-    body: 'Read the source. Run it. Break it. You are human as long as you keep learning.',
+    body: 'I work from raw specifications, internal execution models, and empirical behavior. No superficial advice. No high-level abstractions. No summaries of summaries. Read the source. Run it. Break it. Then explain why it broke. You are human as long as you keep learning.',
   },
 ];
 
