@@ -3,6 +3,7 @@ import Preloader from './components/ui/Preloader';
 import FloatingNotice from './components/ui/FloatingNotice';
 import Hero from './components/sections/Hero';
 import About from './components/sections/About';
+import Learning from './components/sections/Learning';
 import Contact from './components/sections/Contact';
 import Footer from './components/sections/Footer';
 
@@ -20,6 +21,7 @@ function App() {
       <main>
         <Hero />
         <About />
+        <Learning />
         <Contact />
       </main>
       <Footer />

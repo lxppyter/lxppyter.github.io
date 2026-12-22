@@ -320,6 +320,57 @@
     text-transform: uppercase;
   }
 
+  .nav-start {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  /* Home and Learning: brackets close around the page you are on */
+  .nav-tabs {
+    display: flex;
+    gap: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .nav-tabs a {
+    padding: 0.5rem 0.25rem;
+    opacity: 0.55;
+    transition: opacity 0.2s;
+  }
+
+  .nav-tabs a::before,
+  .nav-tabs a::after {
+    display: inline-block;
+    opacity: 0;
+    transition:
+      opacity 0.2s,
+      transform 0.3s var(--ease);
+  }
+
+  .nav-tabs a::before {
+    content: "[\00a0";
+    transform: translateX(0.4em);
+  }
+
+  .nav-tabs a::after {
+    content: "\00a0]";
+    transform: translateX(-0.4em);
+  }
+
+  .nav-tabs a:is([aria-current], :hover, :focus-visible) {
+    opacity: 1;
+
+    &::before,
+    &::after {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   /* Floating notice */
   .notice {
     position: fixed;
@@ -539,6 +590,215 @@
     color: var(--color-muted);
   }
 
+  /* Learning: cold and still until it is touched */
+  .learning {
+    --cold: #9fb3c8;
+    --cold-dim: rgb(159 179 200 / 0.14);
+    padding: var(--section) var(--gutter);
+  }
+
+  .learning-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--frame);
+  }
+
+  .learning .label {
+    color: var(--cold);
+  }
+
+  .learning-all {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .learning-all:is(:hover, :focus-visible) {
+    color: var(--cold);
+  }
+
+  .learning-lead {
+    margin-block: 2.5rem 3rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.875rem, 3.6vw, 3.75rem);
+    line-height: 1.15;
+  }
+
+  .learning-lead em {
+    color: var(--color-muted);
+  }
+
+  .guides {
+    display: grid;
+    gap: 1px;
+    background: var(--frame);
+    border: 1px solid var(--frame);
+  }
+
+  .guide {
+    background: var(--color-ground);
+  }
+
+  .guide-link {
+    --x: 50%;
+    --y: 50%;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: 1.25rem;
+    height: 100%;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    overflow: hidden;
+  }
+
+  /* A faint cold light that stays under the pointer (motion.js moves it) */
+  .guide-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      28rem circle at var(--x) var(--y),
+      var(--cold-dim),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  /* The frame is drawn line by line, clockwise, as if measured:
+     top, right, bottom, left */
+  .guide-edge {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .guide-edge::before,
+  .guide-edge::after {
+    content: "";
+    position: absolute;
+    background: var(--cold);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .guide-edge.is-a::before {
+    inset: 0 0 auto;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .guide-edge.is-a::after {
+    inset: 0 0 0 auto;
+    width: 1px;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition-delay: 0.1s;
+  }
+
+  .guide-edge.is-b::before {
+    inset: auto 0 0;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition-delay: 0.2s;
+  }
+
+  .guide-edge.is-b::after {
+    inset: 0 auto 0 0;
+    width: 1px;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition-delay: 0.3s;
+  }
+
+  .guide-link:is(:hover, :focus-visible) {
+    outline: none;
+
+    &::before {
+      opacity: 1;
+    }
+
+    .guide-edge::before,
+    .guide-edge::after {
+      transform: none;
+    }
+  }
+
+  .guide-head,
+  .guide-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .guide-name {
+    margin-top: clamp(1rem, 4vh, 2.5rem);
+    font-size: clamp(2.25rem, 4.4vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .guide-link:is(:hover, :focus-visible) .guide-name {
+    color: var(--cold);
+  }
+
+  .guide-summary {
+    max-width: 30rem;
+    color: var(--color-muted);
+  }
+
+  .guide-stats {
+    display: flex;
+    gap: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--frame);
+  }
+
+  .guide-stat {
+    display: grid;
+  }
+
+  .guide-value {
+    font-family: var(--font-mono);
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .guide-unit {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .guide-open {
+    color: var(--color-pale);
+    transition: color 0.2s;
+  }
+
+  .guide-link:is(:hover, :focus-visible) .guide-open {
+    color: var(--cold);
+  }
+
   /* Contact */
   .contact {
     padding: var(--section) var(--gutter);
@@ -671,6 +931,10 @@
   }
 
   @media (min-width: 900px) {
+    .guides {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .about {
       display: grid;
       grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
@@ -709,6 +973,13 @@
     .notice {
       top: 5rem;
       font-size: 0.625rem;
+    }
+  }
+
+  /* Too narrow for the logo, the tabs and the motto together */
+  @media (max-width: 599px) {
+    .nav-motto {
+      display: none;
     }
   }
 

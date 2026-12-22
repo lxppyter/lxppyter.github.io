@@ -443,6 +443,64 @@ function heroLens() {
   };
 }
 
+/**
+ * The guide cards: they rise into place one after another, and their numbers
+ * are deciphered, once as they arrive and again whenever a card is entered.
+ * A faint light stays under the pointer. Returns a cleanup function.
+ */
+function guideCards() {
+  const cards = $$('[data-guide]');
+  if (!cards.length) return () => {};
+
+  const decipher = (card, delay = 0) =>
+    card.querySelectorAll('[data-value]').forEach((value) => {
+      gsap.to(value, {
+        duration: 0.9,
+        delay,
+        ease: 'none',
+        overwrite: true,
+        scrambleText: {
+          text: value.dataset.value,
+          chars: '0123456789',
+          speed: 0.5,
+        },
+      });
+    });
+
+  gsap.from(cards, {
+    y: 60,
+    opacity: 0,
+    duration: 1,
+    ease: 'expo.out',
+    stagger: 0.12,
+    scrollTrigger: {
+      trigger: '.guides',
+      start: 'top 85%',
+      once: true,
+      onEnter: () => cards.forEach((card, i) => decipher(card, 0.3 + i * 0.12)),
+    },
+  });
+
+  const links = cards.map((card) => card.querySelector('a'));
+  const onEnter = (event) => decipher(event.currentTarget);
+  const onMove = (event) => {
+    const link = event.currentTarget;
+    const box = link.getBoundingClientRect();
+    link.style.setProperty('--x', `${event.clientX - box.left}px`);
+    link.style.setProperty('--y', `${event.clientY - box.top}px`);
+  };
+  links.forEach((link) => {
+    link.addEventListener('pointerenter', onEnter);
+    link.addEventListener('pointermove', onMove);
+  });
+
+  return () =>
+    links.forEach((link) => {
+      link.removeEventListener('pointerenter', onEnter);
+      link.removeEventListener('pointermove', onMove);
+    });
+}
+
 /** Starts all motion and returns a function that undoes it. */
 export function startMotion() {
   const root = document.documentElement;
@@ -451,14 +509,17 @@ export function startMotion() {
   const lenis = createLenis();
   const stopAnchors = cleanAnchors(lenis);
   let lens;
+  let stopCards;
   const context = gsap.context(() => {
     scrollScenes();
+    stopCards = guideCards();
     lens = heroLens();
     boot(lenis, lens.intro);
   });
 
   return () => {
     stopAnchors();
+    stopCards();
     lens.destroy();
     context.revert();
     lenis?.destroy();
