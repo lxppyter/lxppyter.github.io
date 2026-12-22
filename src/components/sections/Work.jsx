@@ -1,37 +1,55 @@
-import ottricImg from "../../assets/projects/ottric.webp";
-import ottricSmall from "../../assets/projects/ottric-800.webp";
-import kivvatImg from "../../assets/projects/kivvat.webp";
-import kivvatSmall from "../../assets/projects/kivvat-800.webp";
+import latencyShot from "../../assets/projects/inc-latency.svg";
+import dataLossShot from "../../assets/projects/inc-data-loss.svg";
+import accessShot from "../../assets/projects/inc-access.svg";
 
-// Projects without a screenshot go last: the hover preview matches rows and
-// screenshots by their position.
+const REPO = "https://github.com/lxppyter";
+
+// Every lab is written up as an incident: what broke, how it was found, and
+// the number that proves it was fixed. Open incidents go last: the hover
+// preview matches rows and screenshots by their position.
 const projects = [
   {
     id: 1,
-    title: "Ottric.",
-    category: "Security for Everyone",
-    stack: "NextJS • NestJS • PostgreSQL • TS",
-    image: ottricImg,
-    imageSmall: ottricSmall,
-    codeLink: "https://github.com/lxppyter/Ottric",
-    previewLink: null,
+    title: "Slow Query.",
+    severity: "SEV-1",
+    metric: { before: "p95", count: 430, after: "× faster" },
+    stack: "pg_stat_statements • EXPLAIN • B-tree",
+    image: latencyShot,
+    imageSmall: latencyShot,
+    postmortemLink: `${REPO}/postgresql-performance-incident-response/blob/main/docs/incident-report.md`,
+    codeLink: `${REPO}/postgresql-performance-incident-response`,
   },
   {
     id: 2,
-    title: "Kivvat",
-    category: "Zero-Data Access | Agentless",
-    stack: "NestJS • NextJS • AWS/Azure/GCP SDK • PostgreSQL/Prisma",
-    image: kivvatImg,
-    imageSmall: kivvatSmall,
-    codeLink: "https://github.com/lxppyter/kivvat",
-    previewLink: null,
+    title: "Data Loss.",
+    severity: "SEV-1",
+    metric: { before: "", count: 12, after: " / 12 verified · RTO 28 min" },
+    stack: "pg_dump • pg_restore • checksums",
+    image: dataLossShot,
+    imageSmall: dataLossShot,
+    postmortemLink: `${REPO}/postgresql-backup-disaster-recovery/blob/main/docs/RECOVERY_RUNBOOK.md`,
+    codeLink: `${REPO}/postgresql-backup-disaster-recovery`,
   },
   {
     id: 3,
+    title: "Lockdown.",
+    severity: "SEV-2",
+    metric: { before: "", count: 17, after: " / 17 tests passed" },
+    stack: "Roles • SCRAM-SHA-256 • Least privilege",
+    image: accessShot,
+    imageSmall: accessShot,
+    postmortemLink: `${REPO}/postgresql-secure-administration/blob/main/docs/RUNBOOK.md`,
+    codeLink: `${REPO}/postgresql-secure-administration`,
+  },
+  {
+    id: 4,
     title: "UNIEM",
-    status: "In development",
+    status: "Open · In development",
   },
 ];
+
+const resolved = projects.filter(({ status }) => !status).length;
+const open = projects.length - resolved;
 
 const STRIPS = 8;
 
@@ -65,12 +83,23 @@ const ProjectLink = ({ href, label, title }) =>
 const Project = ({ project, index }) => (
   <li className="project" data-project>
     <span className="project-fill" aria-hidden="true" data-fill />
-    <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
+    <span className="project-index">
+      {`INC-${String(index + 1).padStart(3, "0")}`}
+    </span>
     <h3 data-title>{project.title}</h3>
 
     <div className="project-meta">
-      {project.category && (
-        <p className="project-category">{project.category}</p>
+      {project.severity && (
+        <p className="project-category">
+          {project.severity} · <span data-state>Resolved</span>
+        </p>
+      )}
+      {project.metric && (
+        <p className="project-metric">
+          {project.metric.before && `${project.metric.before} ▸ `}
+          <span data-count={project.metric.count}>{project.metric.count}</span>
+          {project.metric.after}
+        </p>
       )}
       {project.stack && <p className="project-stack">{project.stack}</p>}
       <p className="project-links" data-links>
@@ -79,13 +108,13 @@ const Project = ({ project, index }) => (
         ) : (
           <>
             <ProjectLink
-              href={project.codeLink}
-              label="Code"
+              href={project.postmortemLink}
+              label="Postmortem"
               title={project.title}
             />
             <ProjectLink
-              href={project.previewLink}
-              label="Preview"
+              href={project.codeLink}
+              label="Source"
               title={project.title}
             />
           </>
@@ -102,7 +131,7 @@ const Project = ({ project, index }) => (
           src={project.image}
           width="1600"
           height="900"
-          alt={`${project.title} home page`}
+          alt={`${project.title} incident evidence`}
           loading="lazy"
           decoding="async"
         />
@@ -147,9 +176,9 @@ const Work = () => (
   <section id="work" className="work" aria-labelledby="work-title" data-work>
     <div className="work-head">
       <h2 id="work-title" className="label">
-        Selected Work
+        Incident Log
       </h2>
-      <span>[ {projects.length} ]</span>
+      <span>{`[ ${resolved} resolved / ${open} open ]`}</span>
     </div>
 
     <ol className="projects" data-projects>

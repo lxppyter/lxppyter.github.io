@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#0b0c0e"/>
+  <rect width="1600" height="88" fill="#14161a"/>
+  <line x1="0" y1="88" x2="1600" y2="88" stroke="#2b2f36" stroke-width="2"/>
+  <line x1="80" y1="748" x2="1520" y2="748" stroke="#2b2f36" stroke-width="2"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="34" fill="#9299a3">
+    <text x="80" y="56">INC-001 · shop_perf · PostgreSQL 18</text>
+    <text x="1520" y="56" text-anchor="end" fill="#e5484d">SEV-1</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="38" fill="#e8eaed">
+    <text x="80" y="180" fill="#9299a3">=# EXPLAIN (ANALYZE, BUFFERS) -- items of an order</text>
+    <text x="80" y="270" fill="#e5484d">BEFORE</text>
+    <text x="120" y="330">Parallel Seq Scan on order_items</text>
+    <text x="120" y="390" fill="#9299a3">pages read</text><text x="420" y="390">20,834</text>
+    <text x="800" y="390" fill="#9299a3">time</text><text x="940" y="390">76.1 ms</text>
+    <text x="80" y="480" fill="#9299a3">=# CREATE INDEX CONCURRENTLY idx_order_items_order_id</text>
+    <text x="80" y="570" fill="#e5484d">AFTER</text>
+    <text x="120" y="630">Index Scan using idx_order_items_order_id</text>
+    <text x="120" y="690" fill="#9299a3">pages read</text><text x="420" y="690">4</text>
+    <text x="800" y="690" fill="#9299a3">time</text><text x="940" y="690">0.040 ms</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="46">
+    <text x="80" y="830" fill="#e8eaed">p95 70.51 ms → 0.16 ms</text>
+    <text x="1520" y="830" text-anchor="end" fill="#e5484d">430× faster</text>
+  </g>
+</svg>

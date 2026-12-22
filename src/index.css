@@ -563,6 +563,7 @@
     color: var(--color-muted);
     font-family: var(--font-mono);
     font-size: 0.875rem;
+    text-transform: uppercase;
   }
 
   .projects {
@@ -648,7 +649,8 @@
 
   .project-index {
     font-family: var(--font-mono);
-    font-size: clamp(1.25rem, 2vw, 1.875rem);
+    font-size: clamp(0.875rem, 1.2vw, 1.25rem);
+    letter-spacing: 0.04em;
     opacity: 0.5;
   }
 
@@ -666,8 +668,16 @@
     border-radius: 999px;
   }
 
-  .project-stack {
+  /* The number that proves the fix; motion.js counts it up */
+  .project-metric {
     margin-top: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .project-stack {
+    margin-top: 0.35rem;
     opacity: 0.75;
   }
 
@@ -970,7 +980,7 @@
     }
 
     .project {
-      grid-template-columns: clamp(3.5rem, 6vw, 6rem) 1fr auto;
+      grid-template-columns: clamp(4.75rem, 6.5vw, 7rem) 1fr auto;
       align-items: center;
       gap: 0 1.5rem;
       padding-block: clamp(1.5rem, 3.6vh, 4rem);

@@ -17,7 +17,7 @@ const assets = await readdir(new URL('dist/assets/', root));
 // The images come from the server build, because the client never imports them.
 const serverAssets = new URL('dist-ssr/assets/', root);
 const images = (await readdir(serverAssets)).filter((name) =>
-  name.endsWith('.webp'),
+  /\.(webp|svg)$/.test(name),
 );
 if (!images.length) throw new Error('No images in dist-ssr/assets');
 await Promise.all(

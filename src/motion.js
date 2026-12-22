@@ -237,7 +237,10 @@ function scrollScenes() {
         trigger: row,
         start: 'top 92%',
         once: true,
-        onEnter: () => row.classList.add('is-drawn'),
+        onEnter: () => {
+          row.classList.add('is-drawn');
+          replayIncident(row);
+        },
       },
     });
   });
@@ -263,6 +266,45 @@ function scrollScenes() {
   });
 
   noticePath();
+}
+
+/**
+ * An incident plays out again as it comes into view: the state is deciphered
+ * through each stage until it settles on Resolved, and the number that proves
+ * the fix counts up to its value. The page already holds the final text.
+ */
+function replayIncident(row) {
+  const state = row.querySelector('[data-state]');
+  const count = row.querySelector('[data-count]');
+
+  if (state) {
+    const final = state.textContent;
+    const stage = (text, duration) => ({
+      duration,
+      ease: 'none',
+      scrambleText: { text, chars: CIPHER, speed: 0.6 },
+    });
+    gsap
+      .timeline({ delay: 0.5 })
+      .set(state, { textContent: 'Detected' })
+      .to(state, stage('Investigating', 0.6), '+=0.35')
+      .to(state, stage(final, 0.6), '+=0.45');
+  }
+
+  if (count) {
+    const target = Number(count.dataset.count);
+    const value = { now: 0 };
+    count.textContent = '0';
+    gsap.to(value, {
+      now: target,
+      duration: 1.6,
+      delay: 0.6,
+      ease: 'expo.out',
+      onUpdate: () => {
+        count.textContent = String(Math.round(value.now));
+      },
+    });
+  }
 }
 
 /**

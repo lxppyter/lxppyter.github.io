@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#0b0c0e"/>
+  <rect width="1600" height="88" fill="#14161a"/>
+  <line x1="0" y1="88" x2="1600" y2="88" stroke="#2b2f36" stroke-width="2"/>
+  <line x1="80" y1="748" x2="1520" y2="748" stroke="#2b2f36" stroke-width="2"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="34" fill="#9299a3">
+    <text x="80" y="56">INC-002 · shop_recovery · PostgreSQL 18</text>
+    <text x="1520" y="56" text-anchor="end" fill="#e5484d">SEV-1</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="38" fill="#e8eaed">
+    <text x="80" y="180" fill="#9299a3">=# DELETE FROM app.order_items; -- no WHERE</text>
+    <text x="80" y="240" fill="#e5484d">DELETE 251000</text>
+    <text x="80" y="340">pg_restore into a new database</text>
+    <text x="1520" y="340" text-anchor="end" fill="#9299a3">0.69 s</text>
+    <text x="80" y="410">reference values match</text>
+    <text x="1520" y="410" text-anchor="end" fill="#9299a3">12 / 12</text>
+    <text x="80" y="480">lost server rebuilt from two files</text>
+    <text x="1520" y="480" text-anchor="end" fill="#9299a3">0.72 s</text>
+    <text x="80" y="580" fill="#9299a3">RPO: 500 orders written after the backup</text>
+    <text x="80" y="650" fill="#9299a3">restore left CONNECT open to every role: fixed</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="46">
+    <text x="80" y="830" fill="#e8eaed">RTO incident → verified</text>
+    <text x="1520" y="830" text-anchor="end" fill="#e5484d">28 min 22 s</text>
+  </g>
+</svg>
