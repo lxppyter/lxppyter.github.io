@@ -320,57 +320,6 @@
     text-transform: uppercase;
   }
 
-  .nav-start {
-    display: flex;
-    align-items: center;
-    gap: clamp(1rem, 2.5vw, 2rem);
-  }
-
-  /* Home and Learning: brackets close around the page you are on */
-  .nav-tabs {
-    display: flex;
-    gap: 0.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .nav-tabs a {
-    padding: 0.5rem 0.25rem;
-    opacity: 0.55;
-    transition: opacity 0.2s;
-  }
-
-  .nav-tabs a::before,
-  .nav-tabs a::after {
-    display: inline-block;
-    opacity: 0;
-    transition:
-      opacity 0.2s,
-      transform 0.3s var(--ease);
-  }
-
-  .nav-tabs a::before {
-    content: "[\00a0";
-    transform: translateX(0.4em);
-  }
-
-  .nav-tabs a::after {
-    content: "\00a0]";
-    transform: translateX(-0.4em);
-  }
-
-  .nav-tabs a:is([aria-current], :hover, :focus-visible) {
-    opacity: 1;
-
-    &::before,
-    &::after {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
   /* Floating notice */
   .notice {
     position: fixed;
@@ -974,13 +923,6 @@
     .notice {
       top: 5rem;
       font-size: 0.625rem;
-    }
-  }
-
-  /* Too narrow for the logo, the tabs and the motto together */
-  @media (max-width: 599px) {
-    .nav-motto {
-      display: none;
     }
   }
 
