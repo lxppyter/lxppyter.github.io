@@ -634,15 +634,16 @@
     color: var(--color-muted);
   }
 
+  /* Each card draws its own lines and overlaps its neighbour by one pixel,
+     so nothing shows behind the cards while they fade in */
   .guides {
     display: grid;
-    gap: 1px;
-    background: var(--frame);
-    border: 1px solid var(--frame);
+    padding: 0 1px 1px 0;
   }
 
   .guide {
-    background: var(--color-ground);
+    margin: 0 -1px -1px 0;
+    border: 1px solid var(--frame);
   }
 
   .guide-link {
