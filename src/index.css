@@ -1,0 +1,935 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", sans-serif;
+  --font-serif: "Playfair Display Variable", "Playfair Display", serif;
+
+  --color-ground: #0b0c0e;
+  --color-raised: #14161a;
+  --color-rule: #2b2f36;
+  --color-muted: #9299a3;
+  --color-pale: #e8eaed;
+  --color-signal: #e5484d;
+  --color-signal-deep: #b3262b; /* For text on light backgrounds */
+}
+
+@layer base {
+  :root {
+    --edge: clamp(0.625rem, 1.7vw, 1.75rem); /* Where the frame lines stand */
+    --gutter: calc(var(--edge) + clamp(0.875rem, 2.4vw, 2.5rem));
+    --frame: rgb(146 153 163 / 0.24);
+    --nav: 5rem;
+    --section: clamp(5rem, 14vh, 8rem);
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    color-scheme: dark;
+  }
+
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-pale);
+    font-family: var(--font-sans);
+    line-height: 1.625;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-ground);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .label {
+    color: var(--color-signal);
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Two hairlines frame the page. Their mid grey shows on dark and light. */
+  .frame {
+    position: fixed;
+    inset: 0 var(--edge);
+    z-index: 30;
+    pointer-events: none;
+  }
+
+  .frame span {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 1px;
+    background: var(--frame);
+    transform-origin: top;
+  }
+
+  .frame span:nth-child(n + 2) {
+    right: 0;
+    left: auto;
+  }
+
+  /* The right line fills in as the page is read */
+  .frame .frame-progress {
+    background: var(--color-muted);
+    transform: scaleY(0);
+  }
+
+  /* A real cursor, drawn by the system: it can never lag behind the mouse.
+     The PNGs are for browsers that don't take SVG cursors. */
+  .motion {
+    --cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E%3Cpath d='M3 3L10.07 19.97L12.58 12.58L19.97 10.07L3 3Z' fill='%23e5484d' stroke='%23e5484d' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")
+        4 4,
+      url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAABCklEQVR42u2WIQ6DQBBFkRygogLBAZAc4gvmDkgkgltwgEoOUVlZyQEqUaN6gAoEDQmbEMIGZtndNk3FN7vZvGT2588PGBR8QsG3gM8MCn2DR2jPoCeDagbFvsDhBB1mujIo8zHqegFW6hhUMejkChxrwEovBjUMSl24+roBV2oZlJuace0w2wlWMjKj7qITwsVm1F1UhuDdZtSBT5ORhoNSZkwkkdlYACs9JODUAnBMwhuDIF0SrSHwzqDC5I+VciGsZFBkYy2u5fdSl70w6T6uN8CRqyIQb4zXaQPR5XfpGpzZHLO0c3W2xiwFL/O78AWe53d/tI1IH6j8vvnu1ckU+PiZQv8HO9MbXmUE0/dEcH4AAAAASUVORK5CYII=")
+        4 4,
+      auto;
+    --cursor-dark:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E%3Cpath d='M3 3L10.07 19.97L12.58 12.58L19.97 10.07L3 3Z' fill='%231c1e23' stroke='%231c1e23' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")
+        4 4,
+      url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAABCklEQVR42u2WsQ2DMBBFKRkgRYqvE9K1lAxBwRCUKSnYggFSMgQlZUoGSMkAGSAFBRESlhDCgnNsJ4pS/MaW9aTz178fgDj4hIJvAZ9BHPoGT9ABxA8QVyCOfIHDGTou1IA48zHqagVW6kFcgvjkChxpwEpPENcgTly4utmBK3Ugzk3NuHWYHQQrGZlRd9EL4WIz6i5KQ/BhM+rAp9lI45tSZowlkVlbACvdJeDEAnBKwhbEqXRJdIbAG4gvJn+slAthBYhhYy1u5fda16Mw6T6udsBwVQSinfE6bSC6/C5cgzObY5Z2rt7WmKXgdX5ffIGX+T2820akD1R+t757dTwHfvozhf4PdqYX6Okao+u+NhUAAAAASUVORK5CYII=")
+        4 4,
+      auto;
+    cursor: var(--cursor);
+
+    :is(a, .is-unavailable) {
+      cursor: inherit;
+    }
+
+    /* Soft black only on the contact links, which turn the cursor's own red */
+    .channels a {
+      cursor: var(--cursor-dark);
+    }
+  }
+
+  /* Layers of their own for what keeps moving, so it isn't painted again */
+  .motion :is(.nav, .notice, .frame-progress, .hero-line) {
+    will-change: transform;
+  }
+
+  /* Loading screen */
+  .preloader {
+    display: none;
+  }
+
+  .will-move:not(.is-loaded) {
+    overflow: hidden;
+
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: block;
+      overflow: hidden;
+      background: var(--color-ground);
+    }
+  }
+
+  /* The opening. The dark around it is a solid shadow, which is a single plain
+     shape to draw. A full-screen mask would cost far more on every frame. */
+  .preloader-iris {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: none;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 2px var(--color-signal),
+      0 0 0 200vmax var(--color-ground);
+    translate: -50% -50%;
+  }
+
+  .will-move:not(.is-loaded) .preloader.is-opening {
+    background: none;
+    contain: strict;
+
+    > :not(.preloader-iris) {
+      visibility: hidden;
+    }
+
+    .preloader-iris {
+      display: block;
+    }
+  }
+
+  /* The line lies exactly on the centre, where the point and the opening are */
+  .preloader-name,
+  .preloader-line,
+  .preloader-status {
+    --width: min(18rem, 64vw);
+    position: absolute;
+    left: calc(50% - var(--width) / 2);
+    width: var(--width);
+  }
+
+  .preloader-name {
+    bottom: calc(50% + 1.25rem);
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .preloader-line {
+    top: 50%;
+    height: 1px;
+    background: var(--color-rule);
+  }
+
+  .preloader-line.is-fill {
+    background: var(--color-pale);
+    transform: scaleX(0);
+    transform-origin: left;
+    will-change: transform;
+  }
+
+  .preloader-status {
+    top: calc(50% + 1rem);
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Every line is as tall as the lens, so the two copies line up exactly */
+  .preloader-phrase {
+    --lens: 5.5rem;
+    position: absolute;
+    top: calc(50% + 3rem);
+    left: 50%;
+    width: max-content;
+    color: var(--color-muted);
+    font-family: var(--font-serif);
+    font-size: clamp(1.125rem, 1.6vw, 1.625rem);
+    font-style: italic;
+    line-height: var(--lens);
+    translate: -50% 0;
+  }
+
+  /* On the text itself, where `text-wrap: pretty` would undo it */
+  .preloader-phrase p {
+    white-space: nowrap;
+  }
+
+  .preloader-sheet {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(100% + 2 * var(--lens));
+    background: var(--color-ground);
+    will-change: transform;
+  }
+
+  .preloader-lens {
+    position: absolute;
+    top: 0;
+    left: calc(var(--lens) / -2);
+    width: var(--lens);
+    height: var(--lens);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--color-signal);
+    color: var(--color-ground);
+    transform: scale(0);
+    will-change: transform;
+  }
+
+  .preloader-lens p {
+    position: absolute;
+    top: 0;
+    left: calc(var(--lens) / 2);
+    will-change: transform;
+  }
+
+  /* As wide as the opening and its ring when they take over */
+  .preloader-point {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px;
+    border-radius: 50%;
+    background: var(--color-signal);
+    transform: scale(0);
+    will-change: transform;
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    padding: 1.25rem var(--gutter);
+    color: #fff;
+    pointer-events: none;
+    transition: color 0.3s;
+  }
+
+  .nav.is-on-light {
+    color: var(--color-ground);
+  }
+
+  /* Without motion nothing can tell it where it is, so it blends instead */
+  html:not(.motion) .nav {
+    mix-blend-mode: difference;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav a {
+    pointer-events: auto;
+  }
+
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+
+  .nav-motto {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Floating notice */
+  .notice {
+    position: fixed;
+    top: 5vh;
+    left: 50%;
+    z-index: 40;
+    width: max-content;
+    max-width: 90vw;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgb(229 72 77 / 0.5);
+    border-radius: 0.5rem;
+    background: rgb(24 13 16 / 0.92);
+    color: var(--color-signal);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-align: center;
+    text-transform: uppercase;
+    translate: -50% 0;
+    pointer-events: none;
+  }
+
+  html:not(.will-move) .notice {
+    position: absolute;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100svh;
+    min-height: 36rem;
+    padding: var(--nav) var(--gutter) 4rem;
+    overflow: clip;
+    user-select: none; /* Holding the mouse down opens the hidden layer */
+  }
+
+  /* A gradient gives the soft edge of a large blur without its cost */
+  .hero-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(62vw, 34rem);
+    aspect-ratio: 1;
+    background: radial-gradient(
+      closest-side,
+      rgb(229 72 77 / 0.2),
+      rgb(229 72 77 / 0.13) 35%,
+      rgb(229 72 77 / 0.04) 70%,
+      transparent
+    );
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+
+  .will-move .hero-glow {
+    animation: breathe 7s ease-in-out infinite alternate paused;
+  }
+
+  .hero.is-visible .hero-glow {
+    animation-play-state: running;
+  }
+
+  @keyframes breathe {
+    to {
+      opacity: 0.65;
+    }
+  }
+
+  .hero-center {
+    position: relative;
+    text-align: center;
+  }
+
+  .hero-title {
+    display: grid;
+    font-family: var(--font-serif);
+    font-size: min(15vw, 30svh);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    white-space: nowrap;
+  }
+
+  /* One thin cut runs through each line, rising slightly to the right, just
+     above the crossbars. The mask would clip what hangs out of the line, such
+     as the tail of the J, so padding makes room for it. */
+  .hero-line {
+    --cut: calc(50% - 0.03em);
+    margin: -0.25em;
+    padding: 0.25em;
+    mask-image: linear-gradient(
+      178.7deg,
+      #000 calc(var(--cut) - 0.016em - 0.5px),
+      transparent calc(var(--cut) - 0.016em + 0.5px),
+      transparent calc(var(--cut) + 0.016em - 0.5px),
+      #000 calc(var(--cut) + 0.016em + 0.5px)
+    );
+  }
+
+  .is-outline {
+    color: transparent;
+    -webkit-text-stroke: max(1px, 0.01em) var(--color-pale);
+  }
+
+  .hero-intro {
+    max-width: 48rem;
+    margin: 2rem auto 0;
+    color: var(--color-muted);
+    font-family: var(--font-serif);
+    font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+    font-style: italic;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  /* A round window, and behind it the hidden layer: the hero in reverse.
+     motion.js moves them in opposite directions. */
+  .hero-lens {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1000px;
+    height: 1000px;
+    border-radius: 50%;
+    overflow: hidden;
+    pointer-events: none;
+    transform-origin: 0 0;
+    visibility: hidden;
+    will-change: transform;
+  }
+
+  /* Exactly the size of the hero, whatever the size of the window */
+  .hero-secret {
+    display: grid;
+    place-items: center;
+    width: 100vw;
+    height: 100svh;
+    min-height: 36rem;
+    padding: var(--nav) var(--gutter) 4rem;
+    background: var(--color-signal);
+    color: var(--color-ground);
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
+  .hero-secret .is-outline {
+    -webkit-text-stroke-color: var(--color-ground);
+  }
+
+  .hero-secret .hero-intro {
+    color: inherit;
+  }
+
+  .hero-foot {
+    position: absolute;
+    inset: auto var(--gutter) 2rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* About */
+  .about {
+    padding: var(--section) var(--gutter);
+  }
+
+  .about-head {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .about-head p {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .about-head p:not(.about-source),
+  .chapter h3 {
+    text-transform: uppercase;
+  }
+
+  .chapters {
+    display: grid;
+    gap: 4rem;
+    margin-top: 3rem;
+  }
+
+  .chapter + .chapter {
+    padding-top: 4rem;
+    border-top: 1px solid var(--frame);
+  }
+
+  .chapter h3 {
+    color: var(--color-signal);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .lead {
+    margin-block: 1rem 1.25rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.875rem, 3.6vw, 3.75rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .chapter-body {
+    max-width: 40rem;
+    color: var(--color-muted);
+  }
+
+  /* Learning: cold and still until it is touched */
+  .learning {
+    --cold: #9fb3c8;
+    --cold-dim: rgb(159 179 200 / 0.14);
+    padding: var(--section) var(--gutter);
+  }
+
+  .learning-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--frame);
+  }
+
+  .learning .label {
+    color: var(--cold);
+  }
+
+  .learning-all {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .learning-all:is(:hover, :focus-visible) {
+    color: var(--cold);
+  }
+
+  .learning-lead {
+    margin-block: 2.5rem 3rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.875rem, 3.6vw, 3.75rem);
+    line-height: 1.15;
+  }
+
+  .learning-lead em {
+    color: var(--color-muted);
+  }
+
+  /* Each card draws its own lines and overlaps its neighbour by one pixel,
+     so nothing shows behind the cards while they fade in */
+  .guides {
+    display: grid;
+    padding: 0 1px 1px 0;
+  }
+
+  .guide {
+    margin: 0 -1px -1px 0;
+    border: 1px solid var(--frame);
+  }
+
+  .guide-link {
+    --x: 50%;
+    --y: 50%;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: 1.25rem;
+    height: 100%;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    overflow: hidden;
+  }
+
+  /* A faint cold light that stays under the pointer (motion.js moves it) */
+  .guide-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      28rem circle at var(--x) var(--y),
+      var(--cold-dim),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  /* The frame is drawn line by line, clockwise, as if measured:
+     top, right, bottom, left */
+  .guide-edge {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .guide-edge::before,
+  .guide-edge::after {
+    content: "";
+    position: absolute;
+    background: var(--cold);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .guide-edge.is-a::before {
+    inset: 0 0 auto;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .guide-edge.is-a::after {
+    inset: 0 0 0 auto;
+    width: 1px;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition-delay: 0.1s;
+  }
+
+  .guide-edge.is-b::before {
+    inset: auto 0 0;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition-delay: 0.2s;
+  }
+
+  .guide-edge.is-b::after {
+    inset: 0 auto 0 0;
+    width: 1px;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition-delay: 0.3s;
+  }
+
+  .guide-link:is(:hover, :focus-visible) {
+    outline: none;
+
+    &::before {
+      opacity: 1;
+    }
+
+    .guide-edge::before,
+    .guide-edge::after {
+      transform: none;
+    }
+  }
+
+  .guide-head,
+  .guide-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .guide-name {
+    margin-top: clamp(1rem, 4vh, 2.5rem);
+    font-size: clamp(2.25rem, 4.4vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .guide-link:is(:hover, :focus-visible) .guide-name {
+    color: var(--cold);
+  }
+
+  .guide-summary {
+    max-width: 30rem;
+    color: var(--color-muted);
+  }
+
+  .guide-stats {
+    display: flex;
+    gap: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--frame);
+  }
+
+  .guide-stat {
+    display: grid;
+  }
+
+  .guide-value {
+    font-family: var(--font-mono);
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .guide-unit {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .guide-open {
+    color: var(--color-pale);
+    transition: color 0.2s;
+  }
+
+  .guide-link:is(:hover, :focus-visible) .guide-open {
+    color: var(--cold);
+  }
+
+  /* Contact */
+  .contact {
+    padding: var(--section) var(--gutter);
+    background: var(--color-pale);
+    color: var(--color-ground);
+  }
+
+  .contact-tag {
+    color: var(--color-signal-deep);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .contact h2 {
+    margin-top: 1.5rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.25rem, 6.4vw, 7rem);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  .contact h2 em {
+    color: #5a616c;
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: 3rem;
+    margin-top: clamp(3rem, 8vh, 5rem);
+  }
+
+  .contact-copy {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    max-width: 30rem;
+  }
+
+  .channels {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+
+  .channels a {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-ground);
+    color: var(--color-pale);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.3s ease-out,
+      color 0.3s ease-out;
+  }
+
+  .channels a:is(:hover, :focus-visible) {
+    background: var(--color-signal);
+    color: var(--color-ground);
+  }
+
+  .channels a:focus-visible {
+    outline-color: var(--color-ground);
+  }
+
+  .channel-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .channel-role {
+    margin-left: auto;
+  }
+
+  .channels svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.75;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .channels a:is(:hover, :focus-visible) svg {
+    transform: translate(0.25rem, -0.25rem);
+  }
+
+  /* Footer */
+  .footer {
+    padding: 1.25rem var(--gutter) 0;
+    overflow: clip;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-info {
+    display: grid;
+    gap: 0.5rem 2rem;
+  }
+
+  .footer-notice {
+    color: var(--color-pale);
+  }
+
+  .footer-mark {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: clamp(1rem, 1.6vw, 1.75rem);
+    overflow: hidden;
+  }
+
+  .footer-mark text {
+    fill: var(--color-pale);
+    font-family: var(--font-serif);
+    font-size: 1000px;
+    font-weight: 700;
+    letter-spacing: 0;
+    font-kerning: none;
+  }
+
+  @media (min-width: 900px) {
+    .guides {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 3rem;
+    }
+
+    .about-head {
+      position: sticky;
+      top: calc(var(--nav) + 2rem);
+      align-self: start;
+    }
+
+    .chapters {
+      margin-top: 0;
+      padding-left: 3rem;
+      border-left: 1px solid var(--frame);
+    }
+
+    .contact-grid {
+      grid-template-columns: 5fr 7fr;
+      gap: 2rem;
+    }
+
+    /* One line at any width: the text scales down instead of wrapping */
+    .footer-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5vw;
+      font-size: min(0.875rem, 0.86vw);
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .notice {
+      top: 5rem;
+      font-size: 0.625rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .channels a,
+    .channels svg {
+      transition: none;
+    }
+  }
+}
